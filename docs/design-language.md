@@ -148,6 +148,7 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 - **Sizes.** `md` is at least 44px tall (`min-h-11`), the touch-target size. `sm` is 36px, for dense rows.
 - **Disabled.** 45% opacity and no hover effect.
 - **Filter chips** (Phase 6). Mono uppercase `text-label` with an ink border and `bg-mantle`. The active chip is filled with ink (`bg-text text-base`); read-aloud uses this same pattern for its guide categories.
+  - On `/projects` (`ProjectBrowser`) the chips are a native radio group (Tab reaches the group, arrow keys change the type). They're 44px tall, like the search box beside them. Idle chips have the press effect; the chosen one stays pressed in, with no shadow.
 - **Badges.** `<Badge>` is a small mono uppercase tag with an ink border. It comes as `outline`, `solid` (ink fill) or `primary`.
 - **Forms** (contact page).
   - Labels are mono uppercase `text-label text-subtext1`.
