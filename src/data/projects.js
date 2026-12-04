@@ -1,12 +1,14 @@
 // PLACEHOLDER DATA: replace every "TODO: …" value with your real projects.
 // `slug` becomes the URL (/projects/<slug>/): lowercase letters, numbers and dashes only.
 // `category` must be one of projectCategories.
+// `featured: true` puts a project in the home page's "Featured projects" strip (first 3 shown).
 
 export const projectCategories = ["Academic", "Freelance", "Personal"];
 
 export const projects = [
   {
     slug: "sample-academic-project",
+    featured: true,
     title: "TODO: Academic project title",
     category: "Academic",
     year: 2025,
@@ -25,6 +27,7 @@ export const projects = [
   },
   {
     slug: "sample-freelance-project",
+    featured: true,
     title: "TODO: Freelance project title",
     category: "Freelance",
     year: 2025,
@@ -41,6 +44,7 @@ export const projects = [
   },
   {
     slug: "sample-personal-project",
+    featured: true,
     title: "TODO: Personal project title",
     category: "Personal",
     year: 2024,
