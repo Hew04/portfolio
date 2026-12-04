@@ -1,0 +1,22 @@
+import Card from "@/components/ui/Card";
+import Icon from "@/components/ui/Icon";
+
+/**
+ * Icon in an ink box, a title and a short text: home highlights, personal qualities…
+ * `label` adds a small mono caption above the text (e.g. "In practice").
+ * Server component only (uses Icon).
+ *
+ * @param {{ icon: string, title: string, label?: string, headingLevel?: "h2" | "h3" }} props
+ */
+export default function IconCard({ icon, title, label, headingLevel: Heading = "h3", children }) {
+  return (
+    <Card className="h-full">
+      <span className="inline-flex size-11 items-center justify-center rounded-xs border border-ink bg-base text-link">
+        <Icon name={icon} size={22} />
+      </span>
+      <Heading className="mt-4 text-h3">{title}</Heading>
+      {label && <p className="mt-3 font-mono text-label font-bold text-subtext1 uppercase">{label}</p>}
+      <p className={label ? "mt-1 text-subtext1" : "mt-2 text-subtext1"}>{children}</p>
+    </Card>
+  );
+}
