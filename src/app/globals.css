@@ -68,11 +68,8 @@
   --font-display: var(--font-fraunces), var(--font-noto-sans-jp), "Hoefler Text", "Times New Roman", serif;
   --font-body: var(--font-source-serif), var(--font-noto-sans-jp), Georgia, serif;
   --font-mono: var(--font-space-mono), var(--font-noto-sans-jp), ui-monospace, SFMono-Regular, monospace;
-
-  /* Logo: the same in both themes (Latte blue on white, 4.91:1) */
-  --color-logo-fg: #1e66f5;
-  --color-logo-bg: #ffffff;
-
+  /* Brand: the navbar nickname ヒュー (loaded at weight 900 only, so use font-black) */
+  --font-brand: var(--font-noto-serif-jp), var(--font-noto-sans-jp), serif;
   /* Type scale: text-hero, text-h1, text-h2, text-h3, text-lead, text-button, text-label */
   --text-hero: clamp(2.75rem, 4.5vw + 1rem, 5.25rem); /* sized for the hero's text column beside the photo */
   --text-hero--line-height: 0.95;

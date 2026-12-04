@@ -52,7 +52,8 @@ Three families, loaded with `next/font/google` in `src/app/layout.js`:
 | Display | **Fraunces** (variable: `SOFT` and `opsz` axes) | `font-display` | All headings, the site name, card titles |
 | Body | **Source Serif 4** (variable: `opsz`) | `font-body` (on `<body>`) | Paragraphs, lists, form input text |
 | Label | **Space Mono** 400/700 | `font-mono` | Buttons, nav, eyebrows, badges, dates, metadata |
-| Japanese | **Noto Sans JP** (variable, not preloaded) | fallback in all three stacks | The nickname ヒュー, 改善 in the tagline. Mark it `lang="ja"` (`<MixedText>` does this for data strings) |
+| Japanese | **Noto Sans JP** (variable, not preloaded) | fallback in all three stacks | Japanese inside other text, e.g. 改善 in the tagline. Mark it `lang="ja"` (`<MixedText>` does this for data strings) |
+| Brand | **Noto Serif JP** 900 Black (not preloaded) | `font-brand font-black` | Only the navbar nickname ヒュー. Chosen on a side-by-side test against Zen Old Mincho and Shippori Mincho: it's the heaviest, the clearest at favicon size, and the only one with `palt`, so kana sit tightly |
 
 **Type scale** (each has its line height and letter-spacing built in):
 
@@ -157,8 +158,8 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 
 ## 6. Icons, ornaments and imagery
 
-- **Logo.** ヒュー (the owner's Japanese nickname) in Latte blue `#1e66f5` on a white rounded square, the same in both themes (4.91:1). The characters are Noto Sans JP Bold converted to vector outlines, so the logo never depends on installed fonts. It's used in the navbar (`src/components/Logo.js`, with a thin `ink` outline so the white square has an edge in light mode) and as the favicon (`src/app/icon.svg` and `favicon.ico`). It's the only element that ignores the theme tokens, and the only one with round corners: it's an app-icon-style mark, not a letterpress panel.
-- **Navbar name.** Next to the logo, ヒュー is set at 24px in `font-display` (Fraunces, falling back to Noto Sans JP) at weight 500 in `text-primary`, matching the heading accents. It isn't italic, because Japanese has no italic forms. At 24px it counts as large text, so `primary` passes AA.
+- **Favicon (the only logo).** ヒュー (the owner's Japanese nickname) in Latte blue `#1e66f5` on a white rounded square, the same in both themes (4.91:1). It exists only as the browser-tab icon (`src/app/icon.svg`, plus the square `apple-icon.png` for iPhone home screens) and never appears on the page. The characters are Noto Serif JP Black converted to vector outlines, so it never depends on installed fonts.
+- **Navbar name.** The home link is just ヒュー: 24px Noto Serif JP Black (`font-brand font-black`) in `text-primary`, with no logo, box, border or background. It isn't italic, because Japanese has no italic forms. At 24px it counts as large text, so `primary` passes AA.
 
 - **Icons.** read-aloud is almost icon-free and lets typography do the work.
   - Use `lucide-react` icons sparingly: inside buttons, next to contact details, and in the highlight and quality cards.

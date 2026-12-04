@@ -21,8 +21,12 @@
   - Don't override a primitive's built-in spacing with clashing classes (`className="p-0"` vs `p-6`): CSS order decides, not class order. Add a prop instead (e.g. `<Card flush>`)
 - Pages render inside the layout's `<main>` (navbar, footer and skip link are in `layout.js`): never add another `<main>`. Every inner page exports `metadata` with a `title` and `description` (home uses the layout defaults) and starts with `<Breadcrumb>` from `@/components/layout/Breadcrumb`. Nav links come from `src/data/navigation.js`
 - Japanese text (nickname ヒュー, 改善 …): Noto Sans JP is the fallback in every font stack. Mark it `lang="ja"`; for strings from data files use `<MixedText>` (`@/components/ui/MixedText`)
-- The logo (`src/components/Logo.js`, favicon `src/app/icon.svg`) is the one fixed-colour element: Latte blue on white in both themes (`logo-fg` / `logo-bg` tokens). Its text is outlined vector shapes, not a font
 - Mobile-first, WCAG AA contrast, visible focus rings, `alt` on every image, `prefers-reduced-motion` respected
+
+## Brand
+- Brand font: **Noto Serif JP, weight 900 (Black)**, loaded in `layout.js` at that weight only; Tailwind `font-brand font-black`. Used only for the nickname
+- Navbar: the Home button is ONLY the text "ヒュー" (`profile.nickname`) in `font-brand font-black text-primary`, 24px (large text, so AA passes), `lang="ja"`. No logo, box, border or background
+- The white rounded-square logo (blue ヒュー on white) is ONLY the favicon: `src/app/icon.svg` (plus `src/app/apple-icon.png`, its square iPhone home-screen version). It must never appear on the page. Its text is Noto Serif JP Black outlined into vector shapes, not a font, and it uses fixed colours in both themes (Latte blue `#1e66f5` on `#ffffff`)
 
 ## Git
 - Plain git only (no `gh` CLI). Pull requests and merges are done by me on GitHub.com
