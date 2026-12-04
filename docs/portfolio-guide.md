@@ -370,12 +370,12 @@ Information architecture: this is more than the 5 pages the assignment requires,
 
 ```
 /                 Home           – hero, short intro, highlights, CTA buttons
-/about            About          – bio, PERSONAL QUALITIES, skills, interests, intro video
+/about            About          – bio, PERSONAL QUALITIES, interests, intro video
 /education        Academic       – ACADEMIC HISTORY timeline (UTeM + previous schools), achievements, certificates
+/skills           Skills         – skills grouped by area (languages, web, databases, tools, soft skills)
 /projects         Projects       – WORK PRODUCED: filterable grid (Academic / Freelance / Personal)
 /projects/[slug]  Project detail – case study: problem, role, process, tools, gallery, outcome, links
 /experience       Experience     – freelance work, internships, clubs/volunteering
-/design           Design notes   – how HCI principles were applied to this site (added value)
 /contact          Contact        – PERSONAL & CONTACT DETAILS, form, CV download, social links
 ```
 
@@ -387,7 +387,7 @@ Information architecture: this is more than the 5 pages the assignment requires,
 | `feat/projects` | "Build /projects: filter chips (All / Academic / Freelance / Personal) and a search box, responsive card grid with thumbnail, title, tags, year. Cards link to `/projects/[slug]`. Use `generateStaticParams`." |
 | `feat/project-detail` | "Build `/projects/[slug]`: case-study layout (overview, my role, problem, process, tools, image gallery, result, live/GitHub links), plus next/previous project navigation." |
 | `feat/experience` | "Build /experience: freelance and other experience cards with client, role, duration, deliverables and testimonials." |
-| `feat/design` | "Build /design: explain how this site applies HCI — information organisation (card sorting, IA diagram), UI design (colour tokens, typography scale, components), design principles (Norman's visibility, feedback, consistency, affordance, constraints, mapping; Gestalt proximity/similarity; Shneiderman's golden rules; Fitts's law for button sizes). Show a live light/dark palette swatch." |
+| `feat/skills` | "Build /skills (replaces the planned Design page): one display-only card per group from `skills.js` (lucide icon, group name, skills as badges); no percentage bars or star ratings." |
 | `feat/contact` | "Build /contact: contact details with copy-to-clipboard buttons and toast feedback, a validated contact form (inline errors, success state; use Formspree or a mailto fallback), social links, a 'Download CV' button (`public/cv.pdf`), and an embedded map of my location." |
 
 ### Phase 7: multimedia and added value (these score for *Creativity*, *Interaction styles* and *Uniqueness*)
@@ -517,8 +517,8 @@ import { chromium } from "playwright";
 import fs from "node:fs";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-const pages = ["/", "/about", "/education", "/projects", "/projects/REPLACE-WITH-A-SLUG",
-               "/experience", "/design", "/contact"];
+const pages = ["/", "/about", "/education", "/skills", "/projects", "/projects/REPLACE-WITH-A-SLUG",
+               "/experience", "/contact"];
 fs.mkdirSync("screenshots", { recursive: true });
 
 const browser = await chromium.launch();
@@ -567,7 +567,7 @@ pdfunite cover.pdf portfolio-screenshots.pdf submission.pdf
 | Creativity: style, theme | 5 | Borrowed read-aloud.com design language, light/dark Catppuccin, motion, case-study project pages |
 | Interaction styles | 5 | Direct manipulation (filters, lightbox), menus, form fill-in with validation, keyboard command palette, voice output (read aloud), theme toggle |
 | Content and format | 3 | All 4 required areas, with data separated from layout so the format stays consistent |
-| Uniqueness / added value | 2 | "Listen to this page" TTS, `/design` HCI-notes page, CV download, accessibility pass |
+| Uniqueness / added value | 2 | "Listen to this page" TTS, CV download, accessibility pass |
 
 ---
 

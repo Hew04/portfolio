@@ -169,7 +169,7 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 - **Typographic ornaments.** These carry the print feel:
   - `·` separators in metadata (`2025 · Academic · React`);
   - `/` in breadcrumbs;
-  - a `§` before long-form `h2`s on `/design`;
+  - a `§` before `h2`s on long-form pages;
   - a blue 36px bar under eyebrow labels (built into `<SectionHeading>`).
 - **Images.** Frame them like cards: `border border-ink rounded-xs shadow-press`, with `object-cover`.
   - Project thumbnails use a **16:10** ratio (`aspect-[16/10]`), the same as read-aloud's product cards.
