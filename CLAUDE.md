@@ -1,0 +1,23 @@
+# Portfolio – project rules
+
+@AGENTS.md
+
+## Stack
+- Next.js App Router, **JavaScript only (no TypeScript)**, `src/` dir, Tailwind CSS v4
+- `next-themes` for light/dark (class strategy), `lucide-react` for icons, `framer-motion` for subtle motion
+- All page content lives in `src/data/*.js` — components never hard-code personal info
+- Hosted on **GitHub Pages as a static export** (`output: "export"` in `next.config.mjs`): no API routes, server actions, middleware or on-the-fly image optimisation; every dynamic route needs `generateStaticParams`
+  - Don't enable `cacheComponents` or `partialPrefetching`: they are unsupported with static export
+- The live site is served under a sub-path (`/portfolio/`, set by `NEXT_PUBLIC_BASE_PATH` in the deploy workflow). `next/link` handles it, but every path to a file in `public/` (images, video, `cv.pdf`) must go through `asset()` from `@/lib/asset`
+
+## Design
+- Design language: follow `docs/design-language.md` (derived from read-aloud.com)
+- Colours: Catppuccin **Latte** (light) / **Mocha** (dark); **blue** is the primary/accent
+- Only use the semantic tokens in `globals.css` (bg-base, text-text, bg-primary …) — never raw hex in components
+- Mobile-first, WCAG AA contrast, visible focus rings, `alt` on every image, `prefers-reduced-motion` respected
+
+## Git
+- Plain git only (no `gh` CLI). Pull requests and merges are done by me on GitHub.com
+- Never commit directly to `main`; work on `feat/*`, `fix/*`, `docs/*`, `chore/*` branches. I open pull requests into `main` and merge them on GitHub.com
+- Conventional Commits (`feat:`, `fix:`, `style:`, `docs:`, `chore:`)
+- Run `npm run lint && npm run build` before saying a task is done

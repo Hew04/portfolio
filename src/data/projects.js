@@ -1,0 +1,58 @@
+// PLACEHOLDER DATA: replace every "TODO: …" value with your real projects.
+// `slug` becomes the URL (/projects/<slug>/): lowercase letters, numbers and dashes only.
+// `category` must be one of projectCategories.
+
+export const projectCategories = ["Academic", "Freelance", "Personal"];
+
+export const projects = [
+  {
+    slug: "sample-academic-project",
+    title: "TODO: Academic project title",
+    category: "Academic",
+    year: 2025,
+    summary: "TODO: One-sentence summary shown on the card.",
+    thumbnail: { src: "/images/projects/sample-academic-project/thumb.jpg", alt: "TODO: Screenshot of …" },
+    tags: ["TODO: React", "TODO: Figma"],
+    role: "TODO: What you did on this project",
+    problem: "TODO: The problem the project solves",
+    process: ["TODO: Step 1", "TODO: Step 2", "TODO: Step 3"],
+    tools: ["TODO: Tool 1", "TODO: Tool 2"],
+    gallery: [
+      { src: "/images/projects/sample-academic-project/1.jpg", alt: "TODO: Describe the image" },
+    ],
+    outcome: "TODO: Result, grade, feedback or impact",
+    links: { live: "", github: "" }, // leave "" to hide a link
+  },
+  {
+    slug: "sample-freelance-project",
+    title: "TODO: Freelance project title",
+    category: "Freelance",
+    year: 2025,
+    summary: "TODO: One-sentence summary shown on the card.",
+    thumbnail: { src: "/images/projects/sample-freelance-project/thumb.jpg", alt: "TODO: Screenshot of …" },
+    tags: ["TODO: Tag"],
+    role: "TODO: What you did on this project",
+    problem: "TODO: The client's problem",
+    process: ["TODO: Step 1", "TODO: Step 2"],
+    tools: ["TODO: Tool 1"],
+    gallery: [],
+    outcome: "TODO: Result for the client",
+    links: { live: "", github: "" },
+  },
+  {
+    slug: "sample-personal-project",
+    title: "TODO: Personal project title",
+    category: "Personal",
+    year: 2024,
+    summary: "TODO: One-sentence summary shown on the card.",
+    thumbnail: { src: "/images/projects/sample-personal-project/thumb.jpg", alt: "TODO: Screenshot of …" },
+    tags: ["TODO: Tag"],
+    role: "TODO: Solo project",
+    problem: "TODO: Why you built it",
+    process: ["TODO: Step 1"],
+    tools: ["TODO: Tool 1"],
+    gallery: [],
+    outcome: "TODO: What you learned",
+    links: { live: "", github: "" },
+  },
+];
