@@ -1,8 +1,140 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* Catppuccin theme tokens are added in feat/theme (Phase 4). */
+/* ============================================================
+   Colour tokens — Catppuccin Latte (light) / Mocha (dark), blue primary.
+   `.light` / `.dark` also work on any element, so a subtree can be
+   forced into one theme (used by /styleguide). Components never use
+   `dark:` variants: the tokens below switch, the class names don't.
+   See docs/design-language.md for contrast ratios.
+   ============================================================ */
 
-@theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Catppuccin Latte — light */
+:root,
+.light {
+  color-scheme: light;
+  --base:#eff1f5; --mantle:#e6e9ef; --crust:#dce0e8;
+  --surface0:#ccd0da; --surface1:#bcc0cc; --surface2:#acb0be;
+  --overlay0:#9ca0b0; --subtext0:#6c6f85; --subtext1:#5c5f77; --text:#4c4f69;
+  --primary:#1e66f5;      /* blue */
+  --primary-soft:#7287fd; /* lavender */
+  --accent:#209fb5;       /* sapphire */
+  --green:#40a02b; --red:#d20f39; --peach:#fe640b; --yellow:#df8e1d; --mauve:#8839ef;
+  --on-primary:#ffffff;   /* white, not base: base on blue is 4.34:1, white is 4.91:1 (AA) */
+  /* blue as small text: Latte blue on base is 4.34:1, so darken it toward text (4.99:1) */
+  --link: color-mix(in oklab, var(--primary) 70%, var(--text));
+  --ink: var(--text);     /* letterpress rules, borders and hard shadows */
 }
+
+/* Catppuccin Mocha — dark */
+.dark {
+  color-scheme: dark;
+  --base:#1e1e2e; --mantle:#181825; --crust:#11111b;
+  --surface0:#313244; --surface1:#45475a; --surface2:#585b70;
+  --overlay0:#6c7086; --subtext0:#a6adc8; --subtext1:#bac2de; --text:#cdd6f4;
+  --primary:#89b4fa; --primary-soft:#b4befe; --accent:#74c7ec;
+  --green:#a6e3a1; --red:#f38ba8; --peach:#fab387; --yellow:#f9e2af; --mauve:#cba6f7;
+  --on-primary:#1e1e2e;
+  --link: var(--primary); /* already 7.79:1 on base */
+  --ink: var(--overlay0); /* softer than text on dark; still 3.36:1 against base */
+}
+
+/* `inline` makes utilities read the variables where they're used, so a
+   `.light`/`.dark` subtree gets its own colours and shadows. */
+@theme inline {
+  --color-base: var(--base);   --color-mantle: var(--mantle); --color-crust: var(--crust);
+  --color-surface0: var(--surface0); --color-surface1: var(--surface1); --color-surface2: var(--surface2);
+  --color-overlay0: var(--overlay0); --color-subtext0: var(--subtext0); --color-subtext1: var(--subtext1);
+  --color-text: var(--text);
+  --color-primary: var(--primary); --color-primary-soft: var(--primary-soft); --color-accent: var(--accent);
+  --color-on-primary: var(--on-primary);
+  --color-link: var(--link);
+  --color-ink: var(--ink);
+  --color-green: var(--green); --color-red: var(--red); --color-peach: var(--peach);
+  --color-yellow: var(--yellow); --color-mauve: var(--mauve);
+
+  /* Letterpress hard shadows: shadow-press, shadow-press-sm, shadow-press-xs */
+  --shadow-press: 4px 4px 0 0 var(--ink);
+  --shadow-press-sm: 2px 2px 0 0 var(--ink);
+  --shadow-press-xs: 1px 1px 0 0 var(--ink);
+}
+
+/* ============================================================
+   Design-language tokens (theme-independent)
+   ============================================================ */
+@theme {
+  /* Fonts: the variables come from next/font in src/app/layout.js */
+  --font-display: var(--font-fraunces), "Hoefler Text", "Times New Roman", serif;
+  --font-body: var(--font-source-serif), Georgia, serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type scale: text-hero, text-h1, text-h2, text-h3, text-lead, text-button, text-label */
+  --text-hero: clamp(3rem, 8vw + 0.5rem, 6.5rem);
+  --text-hero--line-height: 0.95;
+  --text-hero--letter-spacing: -0.038em;
+  --text-h1: clamp(2.2rem, 3vw + 1rem, 3.6rem);
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.02em;
+  --text-h2: clamp(1.6rem, 1.5vw + 1rem, 2.2rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.2;
+  --text-h3--letter-spacing: -0.01em;
+  --text-lead: 1.18rem;
+  --text-lead--line-height: 1.55;
+  --text-button: 0.78rem;
+  --text-button--line-height: 1.2;
+  --text-button--letter-spacing: 0.14em;
+  --text-label: 0.7rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.2em;
+
+  /* Widths: max-w-page (content column), max-w-measure (readable line length) */
+  --container-page: 75rem;
+  --container-measure: 64ch;
+
+  /* Motion: motion-safe:animate-rise, delayed with [animation-delay:…] */
+  --animate-rise: rise 0.7s ease-out both;
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ============================================================
+   Base styles
+   ============================================================ */
+@layer base {
+  body {
+    background:
+      radial-gradient(1200px 600px at 80% -10%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 60%),
+      var(--base);
+    color: var(--text);
+    font-size: 1.0625rem; /* 17px on phones */
+    line-height: 1.62;
+    transition: background-color .3s, color .3s;
+  }
+  @media (width >= 40rem) {
+    body { font-size: 1.125rem; } /* 18px from sm up */
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variation-settings: "SOFT" 30;
+    text-wrap: balance;
+  }
+  /* The signature accent: an italic, softer, blue phrase in big headings,
+     e.g. <h2>Featured <em>projects.</em></h2>. Large text, so 3:1 is enough. */
+  :is(h1, h2) em {
+    font-style: italic;
+    font-variation-settings: "SOFT" 100;
+    color: var(--primary);
+  }
+
+  a { text-underline-offset: 3px; }
+}
+
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

@@ -14,6 +14,9 @@
 - Design language: follow `docs/design-language.md` (derived from read-aloud.com)
 - Colours: Catppuccin **Latte** (light) / **Mocha** (dark); **blue** is the primary/accent
 - Only use the semantic tokens in `globals.css` (bg-base, text-text, bg-primary …) — never raw hex in components
+  - No `dark:` variants in components: the tokens switch with the theme
+  - Small blue text (links, ghost buttons) is `text-link`, not `text-primary`; muted text is `text-subtext1`, not `text-subtext0` (AA contrast in Latte)
+- Build pages from the primitives in `src/components/ui/` (Button, Card, Section, SectionHeading, Badge); `/styleguide` shows them in both themes
 - Mobile-first, WCAG AA contrast, visible focus rings, `alt` on every image, `prefers-reduced-motion` respected
 
 ## Git
