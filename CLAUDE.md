@@ -20,6 +20,8 @@
   - Images: `<Frame src="/images/…" alt="…">`, videos: `<VideoFrame src captions poster label>`. Both add asset() themselves and show a placeholder until the file exists. Icon names from data: `<Icon name="Palette">`. All server-only
   - Don't override a primitive's built-in spacing with clashing classes (`className="p-0"` vs `p-6`): CSS order decides, not class order. Add a prop instead (e.g. `<Card flush>`)
 - Pages render inside the layout's `<main>` (navbar, footer and skip link are in `layout.js`): never add another `<main>`. Every inner page exports `metadata` with a `title` and `description` (home uses the layout defaults) and starts with `<Breadcrumb>` from `@/components/layout/Breadcrumb`. Nav links come from `src/data/navigation.js`
+- Japanese text (nickname ヒュー, 改善 …): Noto Sans JP is the fallback in every font stack. Mark it `lang="ja"`; for strings from data files use `<MixedText>` (`@/components/ui/MixedText`)
+- The logo (`src/components/Logo.js`, favicon `src/app/icon.svg`) is the one fixed-colour element: Latte blue on white in both themes (`logo-fg` / `logo-bg` tokens). Its text is outlined vector shapes, not a font
 - Mobile-first, WCAG AA contrast, visible focus rings, `alt` on every image, `prefers-reduced-motion` respected
 
 ## Git

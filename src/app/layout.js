@@ -1,4 +1,4 @@
-import { Fraunces, Source_Serif_4, Space_Mono } from "next/font/google";
+import { Fraunces, Noto_Sans_JP, Source_Serif_4, Space_Mono } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import ThemeProvider from "@/components/ThemeProvider";
@@ -26,6 +26,14 @@ const spaceMono = Space_Mono({
   variable: "--font-space-mono",
   subsets: ["latin"],
   weight: ["400", "700"],
+});
+
+// Japanese fallback after each main font (see the font stacks in globals.css).
+// Not preloaded: Google splits it into small unicode-range files, and browsers
+// fetch only the ones for characters actually on the page.
+const notoSansJP = Noto_Sans_JP({
+  variable: "--font-noto-sans-jp",
+  preload: false,
 });
 
 // The deploy workflow sets SITE_URL (e.g. https://<user>.github.io/portfolio), so
@@ -68,7 +76,7 @@ export default function RootLayout({ children }) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${sourceSerif.variable} ${spaceMono.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${sourceSerif.variable} ${spaceMono.variable} ${notoSansJP.variable} h-full antialiased`}
     >
       <body id="top" className="flex min-h-full flex-col font-body">
         <ThemeProvider>

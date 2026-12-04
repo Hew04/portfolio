@@ -3,6 +3,7 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import Button from "@/components/ui/Button";
 import Frame from "@/components/ui/Frame";
 import IconCard from "@/components/ui/IconCard";
+import MixedText from "@/components/ui/MixedText";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
@@ -35,7 +36,7 @@ export default function Home() {
             Hi, I’m <em>{profile.name}.</em>
           </h1>
           <p className={`mt-6 max-w-[52ch] text-lead text-subtext1 ${rise} [animation-delay:280ms]`}>
-            {profile.tagline}
+            <MixedText>{profile.tagline}</MixedText>
           </p>
           <div className={`mt-8 flex flex-wrap gap-4 ${rise} [animation-delay:400ms]`}>
             <Button href="/projects">
