@@ -1,4 +1,5 @@
 import { ArrowRight, Download, Mail } from "lucide-react";
+import Breadcrumb from "@/components/layout/Breadcrumb";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
@@ -136,7 +137,8 @@ function Specimen({ theme, label }) {
 
 export default function StyleguidePage() {
   return (
-    <main id="top" className="flex-1">
+    <>
+      <Breadcrumb items={[{ label: "Style guide" }]} />
       <Section>
         <SectionHeading
           as="h1"
@@ -153,6 +155,6 @@ export default function StyleguidePage() {
         <Specimen theme="light" label="Light · Catppuccin Latte" />
         <Specimen theme="dark" label="Dark · Catppuccin Mocha" />
       </Section>
-    </main>
+    </>
   );
 }

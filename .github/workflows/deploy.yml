@@ -27,6 +27,8 @@ jobs:
         env:
           # "/portfolio" for this repo; empty if the repo is renamed to <username>.github.io
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # full site address, used for absolute links in SEO metadata
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
       - run: touch out/.nojekyll   # stops GitHub from hiding the _next/ folder
       - uses: actions/upload-pages-artifact@v3
         with: { path: out }

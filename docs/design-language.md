@@ -38,7 +38,7 @@ Everything below is implemented as tokens in `src/app/globals.css` and as compon
   - The site name is set in Fraunces at 600 weight, about 1.35rem, with tight tracking.
   - Navigation links are mono uppercase, `text-label tracking-widest`.
   - The active page gets a 1px ink underline (`border-b border-ink`). Hovering a link turns it blue with a blue underline.
-- **Mobile menu (below 640px).** The nav collapses behind a two-line hamburger icon, which rotates into an ✕ when the menu is open. The open menu stacks full-width links separated by thin rules.
+- **Mobile menu (below 1024px).** The nav collapses behind a two-line hamburger icon, which rotates into an ✕ when the menu is open. The open menu stacks full-width links separated by thin rules, and the current page gets a blue left bar. read-aloud collapses at 640px, but seven links plus a name need about 770px, so this site collapses at `lg`.
 - **Page head (inner pages).** Each inner page opens with an eyebrow label, a large `h1` with an italic accent phrase and a lead paragraph, followed by a 1px ink rule. `<SectionHeading as="h1">` produces this.
 - **Breadcrumb.** Mono uppercase at `text-label` size, in `text-subtext1`, with `/` separators in `text-overlay0`.
 - **Footer ("colophon").** A 1px ink rule on top, then centred mono text at about 0.78rem with wide-tracked uppercase links.
@@ -177,7 +177,7 @@ Motion is restrained and only plays on page load:
 - Elements rise into place: a fade combined with an 8px upward slide (`motion-safe:animate-rise`), lasting 0.6–0.7s with `ease-out`.
 - In a hero, elements are staggered with `[animation-delay:50ms]` up to `400ms`. Order: eyebrow → title → panel → lead → tags.
 - Hover feedback is fast and small: the button press (70ms), and link colour and underline (150ms).
-- The theme switch fades the background and text colour over 300ms.
+- Clicking the theme toggle fades every colour over 300ms (the `.theme-transition` class). It never fades on page load, which would flash light before dark.
 - **Reduced motion.** Everything is off under `prefers-reduced-motion: reduce`, using the global rule in `globals.css` and the `motion-safe:` variant. Phase 7's framer-motion work should keep the same distances and timings.
 
 ## 8. Responsive breakpoints
@@ -187,9 +187,9 @@ read-aloud uses 560, 640, 700, 760, 900 and 1000px. They map onto Tailwind's def
 | Tailwind | Width | What changes |
 |---|---|---|
 | (base) | < 640px | One column, 16px gutters, 17px body, nav behind the hamburger menu |
-| `sm` | ≥ 640px | 28px gutters, 18px body, full nav, 2-column card grids |
+| `sm` | ≥ 640px | 28px gutters, 18px body, 2-column card grids |
 | `md` | ≥ 768px | 3-column "back-matter" grids, 2-column forms, timeline gets a date column |
-| `lg` | ≥ 1024px | Hero and page heads go side by side (text 1.6fr, aside 1fr), 3-column project grid |
+| `lg` | ≥ 1024px | Full nav in the header, hero and page heads go side by side (text 1.6fr, aside 1fr), 3-column project grid |
 
 Design mobile-first: write the phone layout first, then add `sm:`, `md:` and `lg:` classes.
 

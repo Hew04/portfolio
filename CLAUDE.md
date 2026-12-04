@@ -17,6 +17,7 @@
   - No `dark:` variants in components: the tokens switch with the theme
   - Small blue text (links, ghost buttons) is `text-link`, not `text-primary`; muted text is `text-subtext1`, not `text-subtext0` (AA contrast in Latte)
 - Build pages from the primitives in `src/components/ui/` (Button, Card, Section, SectionHeading, Badge); `/styleguide` shows them in both themes
+- Pages render inside the layout's `<main>` (navbar, footer and skip link are in `layout.js`): never add another `<main>`. Every page exports `metadata` with a `title` and `description`; inner pages start with `<Breadcrumb>` from `@/components/layout/Breadcrumb`. Nav links come from `src/data/navigation.js`
 - Mobile-first, WCAG AA contrast, visible focus rings, `alt` on every image, `prefers-reduced-motion` respected
 
 ## Git

@@ -15,10 +15,11 @@ const variants = {
   ghost: "border-transparent bg-transparent text-link hover:border-ink hover:bg-mantle",
 };
 
-// md is 44px tall: a comfortable touch target (Fitts's law, WCAG 2.5.8)
+// md and icon are 44px: a comfortable touch target (Fitts's law, WCAG 2.5.8)
 const sizes = {
   sm: "min-h-9 px-3.5 py-1.5",
   md: "min-h-11 px-5.5 py-2.5",
+  icon: "size-11 shrink-0 p-0", // square, for icon-only buttons: always pass aria-label
 };
 
 const isExternal = (href) => /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//");
@@ -30,7 +31,7 @@ const isFile = (href) => /\.[a-z0-9]+$/i.test(href.split(/[?#]/)[0]);
  * - Files in public/ ("/cv.pdf") render <a> with asset(), so don't call asset() yourself.
  * - External, mailto: and tel: links render a plain <a>.
  *
- * @param {{ variant?: "primary" | "outline" | "ghost", size?: "sm" | "md", href?: string }} props
+ * @param {{ variant?: "primary" | "outline" | "ghost", size?: "sm" | "md" | "icon", href?: string }} props
  */
 export default function Button({ variant = "primary", size = "md", href, className, children, ...props }) {
   const classes = clsx(base, variants[variant], sizes[size], className);
