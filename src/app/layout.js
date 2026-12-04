@@ -1,4 +1,4 @@
-import { Fraunces, Noto_Sans_JP, Source_Serif_4, Space_Mono } from "next/font/google";
+import { Fraunces, Noto_Sans_JP, Noto_Serif_JP, Source_Serif_4, Space_Mono } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import ThemeProvider from "@/components/ThemeProvider";
@@ -33,6 +33,14 @@ const spaceMono = Space_Mono({
 // fetch only the ones for characters actually on the page.
 const notoSansJP = Noto_Sans_JP({
   variable: "--font-noto-sans-jp",
+  preload: false,
+});
+
+// Brand: the navbar nickname ヒュー (`font-brand`), in Black, chosen on the
+// font-test page. The favicon uses the same font, outlined into vector shapes.
+const notoSerifJP = Noto_Serif_JP({
+  variable: "--font-noto-serif-jp",
+  weight: "900",
   preload: false,
 });
 
@@ -76,7 +84,7 @@ export default function RootLayout({ children }) {
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${fraunces.variable} ${sourceSerif.variable} ${spaceMono.variable} ${notoSansJP.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${sourceSerif.variable} ${spaceMono.variable} ${notoSansJP.variable} ${notoSerifJP.variable} h-full antialiased`}
     >
       <body id="top" className="flex min-h-full flex-col font-body">
         <ThemeProvider>
