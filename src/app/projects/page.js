@@ -4,7 +4,8 @@ import ProjectCard from "@/components/projects/ProjectCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
-import { projectCategories, projects } from "@/data/projects";
+import { projectCategories } from "@/data/projects";
+import { orderedProjects } from "@/lib/projects";
 
 export const metadata = {
   title: "Projects",
@@ -13,16 +14,14 @@ export const metadata = {
 
 export default function ProjectsPage() {
   // Newest first. Cards are rendered here (they're server components) and filtered in the browser.
-  const items = [...projects]
-    .sort((a, b) => b.year - a.year)
-    .map((project) => ({
-      slug: project.slug,
-      category: project.category,
-      text: [project.title, project.summary, project.category, project.year, ...(project.tags ?? []), ...(project.tools ?? [])]
-        .join(" ")
-        .toLowerCase(),
-      card: <ProjectCard project={project} headingLevel="h2" />,
-    }));
+  const items = orderedProjects.map((project) => ({
+    slug: project.slug,
+    category: project.category,
+    text: [project.title, project.summary, project.category, project.year, ...(project.tags ?? []), ...(project.tools ?? [])]
+      .join(" ")
+      .toLowerCase(),
+    card: <ProjectCard project={project} headingLevel="h2" />,
+  }));
 
   return (
     <>

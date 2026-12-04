@@ -2,6 +2,8 @@
 // `slug` becomes the URL (/projects/<slug>/): lowercase letters, numbers and dashes only.
 // `category` must be one of projectCategories.
 // `featured: true` puts a project in the home page's "Featured projects" strip (first 3 shown).
+// Each project gets a case-study page; any field left empty ("" or []) is simply not shown there.
+// Images live in public/images/projects/<slug>/. `thumbnail` is also the case study's cover image.
 
 export const projectCategories = ["Academic", "Freelance", "Personal"];
 
@@ -19,8 +21,10 @@ export const projects = [
     problem: "TODO: The problem the project solves",
     process: ["TODO: Step 1", "TODO: Step 2", "TODO: Step 3"],
     tools: ["TODO: Tool 1", "TODO: Tool 2"],
+    // Opens larger when clicked. `caption` is optional: without one the card shows just the image.
     gallery: [
-      { src: "/images/projects/sample-academic-project/1.jpg", alt: "TODO: Describe the image" },
+      { src: "/images/projects/sample-academic-project/1.jpg", alt: "TODO: Describe the image", caption: "TODO: Short caption" },
+      { src: "/images/projects/sample-academic-project/2.jpg", alt: "TODO: Describe the image" },
     ],
     outcome: "TODO: Result, grade, feedback or impact",
     links: { live: "", github: "" }, // leave "" to hide a link
