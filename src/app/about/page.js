@@ -1,5 +1,4 @@
 import { ArrowRight } from "lucide-react";
-import clsx from "clsx";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
@@ -10,34 +9,11 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import VideoFrame from "@/components/ui/VideoFrame";
 import { profile } from "@/data/profile";
 import { qualities } from "@/data/qualities";
-import { skills } from "@/data/skills";
 
 export const metadata = {
   title: "About",
-  description: `About ${profile.name}: background, personal qualities, skills and interests.`,
+  description: `About ${profile.name}: background, interests, an intro video and personal qualities.`,
 };
-
-const levels = ["Beginner", "Basic", "Intermediate", "Advanced", "Expert"];
-
-// Five squares plus the level as a word, so the meaning never relies on
-// counting shapes; screen readers hear the word only.
-function SkillLevel({ level }) {
-  return (
-    <span className="flex items-center gap-3">
-      <span aria-hidden="true" className="flex gap-1">
-        {levels.map((name, i) => (
-          <span
-            key={name}
-            className={clsx("size-2.5 rounded-[1px] border border-ink", i < level ? "bg-primary" : "bg-transparent")}
-          />
-        ))}
-      </span>
-      <span className="font-mono text-label font-bold tracking-wider text-subtext1 uppercase">
-        {levels[level - 1]}
-      </span>
-    </span>
-  );
-}
 
 // Editorial drop cap on the first bio paragraph (docs/design-language.md §6)
 const dropCap =
@@ -142,38 +118,6 @@ export default function AboutPage() {
         </ul>
       </Section>
 
-      {/* Skills */}
-      <Section ruled aria-labelledby="skills-title">
-        <SectionHeading
-          id="skills-title"
-          eyebrow="Skills"
-          title={
-            <>
-              What I <em>work with.</em>
-            </>
-          }
-          lead="Each skill shows my level, from beginner (one square) to expert (five)."
-        />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {skills.map(({ category, items }) => (
-            <Card key={category}>
-              <h3 className="text-h3">{category}</h3>
-              {/* Rows share the list's columns (subgrid), so levels line up exactly */}
-              <ul className="mt-3 grid grid-cols-[1fr_auto] gap-x-4">
-                {items.map(({ name, level }) => (
-                  <li
-                    key={name}
-                    className="col-span-2 grid grid-cols-subgrid items-center border-b border-dotted border-surface1 py-2.5 last:border-b-0"
-                  >
-                    <span>{name}</span>
-                    <SkillLevel level={level} />
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          ))}
-        </div>
-      </Section>
     </>
   );
 }

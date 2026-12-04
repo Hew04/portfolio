@@ -1,26 +1,31 @@
-// PLACEHOLDER DATA: replace every "TODO: …" value with your real skills.
-// `level` is 1 (beginner) to 5 (expert); /about shows it as a level indicator.
+// Skills, grouped. The /skills page shows one card per group, in this order.
+// `icon` is a lucide-react icon name (https://lucide.dev/icons).
+// Search for "TODO" to find what still needs filling in or confirming.
 
 export const skills = [
   {
-    category: "TODO: Languages",
-    items: [
-      { name: "TODO: JavaScript", level: 4 },
-      { name: "TODO: Java", level: 3 },
-    ],
+    category: "Programming Languages",
+    icon: "Code",
+    items: ["C++", "JavaScript", "TypeScript", "HTML & CSS", "TODO: Java"], // Java: from the old placeholder list; keep or delete
   },
   {
-    category: "TODO: Frameworks & tools",
-    items: [
-      { name: "TODO: React / Next.js", level: 3 },
-      { name: "TODO: Figma", level: 3 },
-    ],
+    category: "Web Development",
+    icon: "Globe",
+    items: ["Next.js", "React", "Tailwind CSS"],
   },
   {
-    category: "Soft skills",
-    items: [
-      { name: "TODO: Communication", level: 4 },
-      { name: "TODO: Teamwork", level: 4 },
-    ],
+    category: "Databases",
+    icon: "Database",
+    items: ["TODO: add database"],
+  },
+  {
+    category: "Tools & Platforms",
+    icon: "Wrench",
+    items: ["Linux (Fedora)", "Bash / command line", "Git & GitHub", "VS Code", "TODO: Figma"], // Figma: from the old placeholder list; keep or delete
+  },
+  {
+    category: "Soft Skills",
+    icon: "Users",
+    items: ["Teamwork", "Communication", "Problem solving"],
   },
 ];
