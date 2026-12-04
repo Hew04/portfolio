@@ -1,6 +1,6 @@
 import Image from "next/image";
-import { ImageOff } from "lucide-react";
 import clsx from "clsx";
+import Placeholder from "@/components/ui/Placeholder";
 import { asset } from "@/lib/asset";
 import { publicFileExists } from "@/lib/public-file";
 
@@ -31,14 +31,7 @@ export default function Frame({ src, alt, ratio = "aspect-[16/10]", sizes = "100
       {publicFileExists(src) ? (
         <Image src={asset(src)} alt={alt} fill sizes={sizes} preload={preload} className="object-cover" />
       ) : (
-        <div
-          role="img"
-          aria-label={alt}
-          className="flex size-full flex-col items-center justify-center gap-2 bg-[repeating-linear-gradient(135deg,var(--surface0)_0_1px,transparent_1px_10px)] p-4 text-center text-subtext1"
-        >
-          <ImageOff aria-hidden="true" size={24} />
-          <span className="font-mono text-label font-bold uppercase">Image coming soon</span>
-        </div>
+        <Placeholder label={alt} />
       )}
     </div>
   );

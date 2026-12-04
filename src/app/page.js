@@ -1,9 +1,8 @@
 import { ArrowRight, Download } from "lucide-react";
 import ProjectCard from "@/components/projects/ProjectCard";
 import Button from "@/components/ui/Button";
-import Card from "@/components/ui/Card";
 import Frame from "@/components/ui/Frame";
-import Icon from "@/components/ui/Icon";
+import IconCard from "@/components/ui/IconCard";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { profile } from "@/data/profile";
@@ -73,13 +72,9 @@ export default function Home() {
         <ul className="grid gap-6 md:grid-cols-3">
           {profile.highlights.map(({ icon, title, text }) => (
             <li key={title}>
-              <Card className="h-full">
-                <span className="inline-flex size-11 items-center justify-center rounded-xs border border-ink bg-base text-link">
-                  <Icon name={icon} size={22} />
-                </span>
-                <h3 className="mt-4 text-h3">{title}</h3>
-                <p className="mt-2 text-subtext1">{text}</p>
-              </Card>
+              <IconCard icon={icon} title={title}>
+                {text}
+              </IconCard>
             </li>
           ))}
         </ul>
