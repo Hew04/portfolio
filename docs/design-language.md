@@ -57,7 +57,7 @@ Three families, loaded with `next/font/google` in `src/app/layout.js`:
 
 | Token | Size | Line height | Tracking | Use |
 |---|---|---|---|---|
-| `text-hero` | `clamp(3rem, 8vw + .5rem, 6.5rem)` | 0.95 | −0.038em | Home hero name only |
+| `text-hero` | `clamp(2.75rem, 4.5vw + 1rem, 5.25rem)` | 0.95 | −0.038em | Home hero name only (sits beside the photo) |
 | `text-h1` | `clamp(2.2rem, 3vw + 1rem, 3.6rem)` | 1.05 | −0.02em | Page titles |
 | `text-h2` | `clamp(1.6rem, 1.5vw + 1rem, 2.2rem)` | 1.1 | −0.02em | Section titles |
 | `text-h3` | 1.25rem | 1.2 | −0.01em | Card titles |
