@@ -87,6 +87,7 @@ The Catppuccin tokens come from the build guide. On top of them there are two se
 | `primary` | `#1e66f5` | `#89b4fa` | Button fills, focus ring, accent phrases, decorative bars |
 | `link` | blue 70% mixed with `text` (≈ `#3362ca`) | = `primary` | **Blue text under 24px**: links, ghost buttons |
 | `on-primary` | `#ffffff` | `#1e1e2e` | Text on a `primary` fill |
+| `danger` | red 80% mixed with `text` (≈ `#b93146`) | = `red` `#f38ba8` | Form errors: message text and the invalid field's border |
 
 The ink is lighter in dark mode, so the borders and shadows look pressed into the page instead of glowing.
 
@@ -108,11 +109,14 @@ The ink is lighter in dark mode, so the borders and shadows look pressed into th
 | `subtext1` on `mantle` | 5.14 | – | 4.5 ✅ |
 | `link` on `base` | 4.99 | 7.79 | 4.5 ✅ |
 | `link` on `mantle` | 4.64 | 8.34 | 4.5 ✅ |
+| `danger` on `base` | 5.17 | 7.08 | 4.5 ✅ |
+| `danger` on `mantle` (form card) | 4.81 | 7.58 | 4.5 ✅ |
 | `on-primary` on `primary` (buttons) | 4.91 | 7.79 | 4.5 ✅ |
 | `primary` on `base`, large text only | 4.34 | 7.79 | 3.0 ✅ |
 | `ink` against `base` (borders, focus) | 7.06 | 3.36 | 3.0 ✅ (non-text) |
 | *Rejected:* `primary` as small text | *4.34* | – | 4.5 ❌ → use `link` |
 | *Rejected:* `subtext0` on `base` | *4.37* | – | 4.5 ❌ → use `subtext1` |
+| *Rejected:* `red` as text on `mantle` | *4.46* | – | 4.5 ❌ → use `danger` |
 | *Rejected:* `base` text on `primary` (guide's default) | *4.34* | – | 4.5 ❌ → white |
 
 ## 4. Surfaces: cards, radius, shadows
@@ -155,6 +159,9 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - Inputs use `bg-base border border-ink rounded-xs px-3 py-2.5 font-body`.
   - On focus, an input shows `shadow-press-sm` as well as the global focus ring.
   - Input borders use `ink`, not a lighter grey, because input borders need 3:1 contrast.
+  - Errors appear under the field in `text-danger` with a `CircleAlert` icon, and the field's border turns `border-danger`. They're tied to the field with `aria-invalid` and `aria-describedby`.
+  - A field is judged once you leave it with something typed in it. Empty required fields are only flagged when you try to send, so tabbing past a field never turns it red. Sending with errors moves focus to the first one.
+  - Mark the optional fields "(optional)" rather than starring the required ones.
 - **Disclosure / accordion.** A `+` and `−` mark in mono, in blue, on the right of the summary row.
 
 ## 6. Icons, ornaments and imagery
