@@ -375,7 +375,7 @@ Information architecture: this is more than the 5 pages the assignment requires,
 /skills           Skills         – skills grouped by area (languages, web, databases, tools, soft skills)
 /projects         Projects       – WORK PRODUCED: filterable grid (Academic / Freelance / Personal)
 /projects/[slug]  Project detail – case study: problem, role, process, tools, gallery, outcome, links
-/experience       Experience     – freelance work, internships, clubs/volunteering
+/activities       Activities     – classes, events, clubs, volunteering, competitions (timeline)
 /contact          Contact        – PERSONAL & CONTACT DETAILS, form, CV download, social links
 ```
 
@@ -386,7 +386,7 @@ Information architecture: this is more than the 5 pages the assignment requires,
 | `feat/education` | "Build /education as a vertical timeline from `education.js` (institution, logo, programme, years, CGPA/results, key courses, achievements). Add a certificates gallery with a lightbox." |
 | `feat/projects` | "Build /projects: filter chips (All / Academic / Freelance / Personal) and a search box, responsive card grid with thumbnail, title, tags, year. Cards link to `/projects/[slug]`. Use `generateStaticParams`." |
 | `feat/project-detail` | "Build `/projects/[slug]`: case-study layout (overview, my role, problem, process, tools, image gallery, result, live/GitHub links), plus next/previous project navigation." |
-| `feat/experience` | "Build /experience: freelance and other experience cards with client, role, duration, deliverables and testimonials." |
+| `feat/activities` | "Build /activities (replaces the planned Experience page): a newest-first timeline from `activities.js` (type badge with icon, title, organiser, date, role, description, 'What I gained', optional image that opens larger)." |
 | `feat/skills` | "Build /skills (replaces the planned Design page): one display-only card per group from `skills.js` (lucide icon, group name, skills as badges); no percentage bars or star ratings." |
 | `feat/contact` | "Build /contact: contact details with copy-to-clipboard buttons and toast feedback, a validated contact form (inline errors, success state; use Formspree or a mailto fallback), social links, a 'Download CV' button (`public/cv.pdf`), and an embedded map of my location." |
 
@@ -407,7 +407,7 @@ All personal information lives in `src/data/`. When you send me (or Claude Code)
 src/data/profile.js      name, title, photo, bio, email, phone, location, socials
 src/data/education.js    UTeM + previous institutions
 src/data/projects.js     academic, freelance and personal works (with slug, images, tags)
-src/data/experience.js   freelance / internships / activities
+src/data/activities.js   classes, events, clubs, volunteering, competitions
 src/data/skills.js       technical + soft skills
 src/data/qualities.js    personal qualities with evidence
 public/images/…          photos, project screenshots, logos
@@ -518,7 +518,7 @@ import fs from "node:fs";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const pages = ["/", "/about", "/education", "/skills", "/projects", "/projects/REPLACE-WITH-A-SLUG",
-               "/experience", "/contact"];
+               "/activities", "/contact"];
 fs.mkdirSync("screenshots", { recursive: true });
 
 const browser = await chromium.launch();

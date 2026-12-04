@@ -1,17 +1,17 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import Lightbox from "@/components/ui/Lightbox";
 import Placeholder from "@/components/ui/Placeholder";
 
 /**
- * A grid of image cards that open in a lightbox. The lightbox is a native modal
- * <dialog>: keyboard focus stays inside, Esc closes it, the page behind is inert,
- * and focus returns to the card afterwards. ← / → step through the images;
- * clicking outside the image closes it.
+ * A grid of image cards that open in a Lightbox (a native modal <dialog>: focus
+ * stays inside, Esc closes it, focus returns to the card afterwards).
+ * ← / → step through the images; clicking outside the image closes it.
  *
  * This runs in the browser, so the server must resolve each `src` first:
  * asset(path) when publicFileExists(path), otherwise null (shows a placeholder).
@@ -25,7 +25,6 @@ import Placeholder from "@/components/ui/Placeholder";
 export default function Gallery({ items, label, ratio = "aspect-[7/5]" }) {
   const dialog = useRef(null);
   const closeButton = useRef(null);
-  const titleId = useId();
   const [index, setIndex] = useState(0);
   const current = items[index];
   const many = items.length > 1;
@@ -35,7 +34,6 @@ export default function Gallery({ items, label, ratio = "aspect-[7/5]" }) {
     dialog.current?.showModal();
     closeButton.current?.focus();
   };
-  const close = () => dialog.current?.close();
   const step = (delta) => setIndex((i) => (i + delta + items.length) % items.length);
 
   return (
@@ -76,58 +74,32 @@ export default function Gallery({ items, label, ratio = "aspect-[7/5]" }) {
         ))}
       </ul>
 
-      <dialog
-        ref={dialog}
-        aria-labelledby={titleId}
+      <Lightbox
+        dialogRef={dialog}
+        closeRef={closeButton}
+        item={current}
+        ratio={ratio}
         onKeyDown={(event) => {
           if (!many) return;
           if (event.key === "ArrowLeft") step(-1);
           if (event.key === "ArrowRight") step(1);
         }}
-        // A click on the dialog element itself is a click on the backdrop
-        onClick={(event) => event.target === event.currentTarget && close()}
-        className="m-auto max-h-[calc(100%-2rem)] w-[min(64rem,calc(100%-2rem))] overflow-auto rounded-xs border border-ink bg-base p-0 text-text shadow-press backdrop:bg-crust/85 backdrop:backdrop-blur-sm"
-      >
-        {current && (
-          <figure>
-            <div className={`relative w-full ${ratio} max-h-[70vh] bg-crust`}>
-              {current.src ? (
-                <Image src={current.src} alt={current.alt} fill sizes="(min-width: 1024px) 64rem, 100vw" className="object-contain" />
-              ) : (
-                <Placeholder label={current.alt} />
-              )}
-            </div>
-            <figcaption className="flex flex-wrap items-center justify-between gap-4 border-t border-ink p-4 sm:p-5">
-              <div>
-                <h2 id={titleId} className="text-h3">
-                  {current.title ?? current.alt}
-                </h2>
-                {current.meta && (
-                  <p className="mt-1 font-mono text-label font-bold text-subtext1 uppercase">{current.meta}</p>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                {many && (
-                  <>
-                    <p aria-live="polite" className="mr-2 font-mono text-label font-bold text-subtext1 uppercase">
-                      {index + 1} / {items.length}
-                    </p>
-                    <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Previous image">
-                      <ChevronLeft aria-hidden="true" size={18} />
-                    </Button>
-                    <Button variant="outline" size="icon" onClick={() => step(1)} aria-label="Next image">
-                      <ChevronRight aria-hidden="true" size={18} />
-                    </Button>
-                  </>
-                )}
-                <Button ref={closeButton} variant="outline" size="icon" onClick={close} aria-label="Close">
-                  <X aria-hidden="true" size={18} />
-                </Button>
-              </div>
-            </figcaption>
-          </figure>
-        )}
-      </dialog>
+        controls={
+          many && (
+            <>
+              <p aria-live="polite" className="mr-2 font-mono text-label font-bold text-subtext1 uppercase">
+                {index + 1} / {items.length}
+              </p>
+              <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Previous image">
+                <ChevronLeft aria-hidden="true" size={18} />
+              </Button>
+              <Button variant="outline" size="icon" onClick={() => step(1)} aria-label="Next image">
+                <ChevronRight aria-hidden="true" size={18} />
+              </Button>
+            </>
+          )
+        }
+      />
     </>
   );
 }
