@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
 import ThemeToggle from "@/components/layout/ThemeToggle";
+import Logo from "@/components/Logo";
 import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 
@@ -40,11 +41,17 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-20 border-b border-ink bg-base/85 backdrop-blur-md backdrop-saturate-150">
       <div className="mx-auto flex max-w-page items-center justify-between gap-4 px-4 py-2.5 sm:px-7">
-        <Link
-          href="/"
-          className="font-display text-[1.35rem] font-semibold tracking-tight text-text no-underline [font-variation-settings:'SOFT'_80] hover:text-link"
-        >
-          {profile.name}
+        {/* Home link: logo + Japanese nickname. 24px counts as large text, so
+            primary blue passes AA here (4.34:1 against the 3:1 large-text minimum). */}
+        <Link href="/" className="group flex items-center gap-3 no-underline">
+          <Logo size={36} />
+          <span
+            lang="ja"
+            className="font-display text-2xl font-medium text-primary decoration-1 underline-offset-4 [font-feature-settings:'palt'] group-hover:underline"
+          >
+            {profile.nickname}
+          </span>
+          <span className="sr-only">, home</span>
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">

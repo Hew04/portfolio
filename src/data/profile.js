@@ -1,18 +1,22 @@
-// PLACEHOLDER DATA: replace every "TODO: …" value with your real details.
+// Replace the remaining "TODO: …" values with your real details.
 // File paths are relative to `public/`; wrap them in `asset()` when rendering.
 
 export const profile = {
-  name: "TODO: Your Name",
-  title: "TODO: e.g. Software Engineering Student @ UTeM",
-  tagline: "TODO: one-line value proposition, e.g. I build accessible, friendly web apps.",
-  photo: { src: "/images/profile.jpg", alt: "TODO: Portrait of Your Name" },
+  name: "Hew Hao Hnam",
+  nickname: "ヒュー", // Japanese nickname: shown in the navbar next to the logo
+  title: "Software Development Student @ FTMK, UTeM",
+  tagline: "改善 (Kaizen) is the work ethic and lifestyle I live by: getting a little better every day, in code and in life.",
+  photo: {
+    src: "/images/profile.jpg",
+    alt: "Head-and-shoulders portrait of Hew Hao Hnam in a light blue shirt and black tie",
+  },
   bio: [
     "TODO: First paragraph of your bio: who you are and what you study.",
     "TODO: Second paragraph: what you enjoy building and what you're looking for.",
   ],
   email: "todo@example.com",
   phone: "TODO: +60 12-345 6789",
-  location: "TODO: Melaka, Malaysia",
+  location: "Bukit Mertajam, Penang",
   // Used for the embedded map on /contact
   mapEmbedUrl: "TODO: Google Maps embed URL for your city",
   cv: "/cv.pdf",
