@@ -23,6 +23,8 @@
   --on-primary:#ffffff;   /* white, not base: base on blue is 4.34:1, white is 4.91:1 (AA) */
   /* blue as small text: Latte blue on base is 4.34:1, so darken it toward text (4.99:1) */
   --link: color-mix(in oklab, var(--primary) 70%, var(--text));
+  /* error text: Latte red on mantle is 4.46:1, so darken it the same way (4.81:1 on mantle, 5.17:1 on base) */
+  --danger: color-mix(in oklab, var(--red) 80%, var(--text));
   --ink: var(--text);     /* letterpress rules, borders and hard shadows */
 }
 
@@ -36,6 +38,7 @@
   --green:#a6e3a1; --red:#f38ba8; --peach:#fab387; --yellow:#f9e2af; --mauve:#cba6f7;
   --on-primary:#1e1e2e;
   --link: var(--primary); /* already 7.79:1 on base */
+  --danger: var(--red);   /* 7.08:1 on base, 7.58:1 on mantle */
   --ink: var(--overlay0); /* softer than text on dark; still 3.36:1 against base */
 }
 
@@ -49,6 +52,7 @@
   --color-primary: var(--primary); --color-primary-soft: var(--primary-soft); --color-accent: var(--accent);
   --color-on-primary: var(--on-primary);
   --color-link: var(--link);
+  --color-danger: var(--danger);
   --color-ink: var(--ink);
   --color-green: var(--green); --color-red: var(--red); --color-peach: var(--peach);
   --color-yellow: var(--yellow); --color-mauve: var(--mauve);

@@ -15,10 +15,15 @@ export const profile = {
     "TODO: Second paragraph: what you enjoy building and what you're looking for.",
   ],
   email: "todo@example.com",
-  phone: "TODO: +60 12-345 6789",
+  phone: "TODO: +60 12-345 6789", // set to "" to hide it on /contact
   location: "Bukit Mertajam, Penang",
-  // Used for the embedded map on /contact
-  mapEmbedUrl: "TODO: Google Maps embed URL for your city",
+  // The /contact map (OpenStreetMap) is centred here: the town centre, not your address.
+  // To change it, right-click a spot on openstreetmap.org and choose "Show address" to see its coordinates.
+  map: { lat: 5.3631, lon: 100.4667 },
+  // The contact form sends through Formspree once this is set: create a free form at
+  // https://formspree.io and paste its ID (the part after /f/ in the form's URL, e.g. "xyzabcd").
+  // While it's "", the form opens the visitor's email app with the message filled in instead.
+  formspreeId: "",
   cv: "/cv.pdf",
   introVideo: {
     src: "/media/intro.mp4",
