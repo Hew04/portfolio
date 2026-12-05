@@ -3,6 +3,7 @@ import Breadcrumb from "@/components/layout/Breadcrumb";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import Disclosure from "@/components/ui/Disclosure";
 import LevelMeter from "@/components/ui/LevelMeter";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -115,6 +116,16 @@ function Specimen({ theme, label }) {
           </div>
         ))}
       </dl>
+
+      {/* Disclosures: closed, and open (a stack shares the dotted rules) */}
+      <div className="mt-10 max-w-md divide-y divide-dotted divide-surface1 border-y border-dotted border-surface1">
+        <Disclosure summary={<span className="font-mono text-label font-bold uppercase">Closed disclosure</span>}>
+          <p>Hidden until the row is opened.</p>
+        </Disclosure>
+        <Disclosure open summary={<span className="font-mono text-label font-bold uppercase">Open disclosure</span>}>
+          <p className="text-subtext1">Enter or Space opens and closes it.</p>
+        </Disclosure>
+      </div>
 
       {/* Cards */}
       <div className="mt-10 grid gap-6 sm:grid-cols-2">

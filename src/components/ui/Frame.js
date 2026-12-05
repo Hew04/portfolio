@@ -19,6 +19,7 @@ import { publicFileExists } from "@/lib/public-file";
  *   bare?: boolean,      // no border/shadow, for images that sit inside a Card
  *   fit?: "cover" | "contain",  // contain for logos and documents, which mustn't be cropped
  *   compact?: boolean,   // icon-only placeholder, for small boxes
+ *   white?: boolean,     // a white tile in both themes, for logos drawn on white
  * }} props
  */
 export default function Frame({
@@ -30,12 +31,15 @@ export default function Frame({
   bare = false,
   fit = "cover",
   compact = false,
+  white = false,
   className,
 }) {
   return (
     <div
       className={clsx(
-        "relative overflow-hidden bg-mantle",
+        // bg-white isn't a theme token on purpose: a logo made on white needs white behind it in dark mode too
+        "relative overflow-hidden",
+        white ? "bg-white" : "bg-mantle",
         !bare && "rounded-xs border border-ink shadow-press",
         ratio,
         className,
