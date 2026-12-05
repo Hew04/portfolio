@@ -18,9 +18,9 @@
 // Terminal canvases take the exact colour of the screenshot's own corner (the terminal is
 // themed in Mocha too), so no edge shows where the screenshot ends.
 //
-// It also makes the /education logos and the /activities certificates (see `logos` and
-// `documents` below):
-//   npm run images -- logos documents   only these
+// It also makes the /education logos, the /activities certificates and the /activities photos
+// (see `logos`, `documents` and `photos` below):
+//   npm run images -- logos documents photos   only these
 // Documents are rendered with pdftoppm (poppler-utils), which must be installed.
 
 import { spawnSync } from "node:child_process";
@@ -164,6 +164,23 @@ const documents = [
   { file: "certificates/fast-offer-beginner.pdf", out: "public/images/activities/fast-offer-beginner.webp" },
 ];
 
+// Photos: from _raw-screenshots/<from>/ to <out>/, WebP with the same names and the longest side
+// MAX_SIDE. Phone photos are first turned upright from their EXIF orientation; then all their
+// metadata, including any location, is stripped like every other image here.
+const photos = [
+  {
+    from: "activities",
+    out: "public/images/activities",
+    files: [
+      "japanese-ceremony.jpg",
+      "japanese-certificates.jpg",
+      "japanese-class.jpg",
+      "japanese-guests.jpg",
+      "japanese-exchange.jpg",
+    ],
+  },
+];
+
 /** Reads a raw image, trims it, and (for phones) cuts the corners away. Returns a lossless PNG buffer. */
 async function load(file, { trim = [0, 0, 0, 0], phone = false }) {
   const { width, height } = await sharp(file).metadata();
@@ -297,8 +314,21 @@ async function makeDocument({ file, out }) {
   console.log(`document: ${out} (${Math.round(fs.statSync(out).size / 1024)} KB)`);
 }
 
+async function makePhoto(from, out, file) {
+  const source = path.join(RAW, from, file);
+  if (!fs.existsSync(source)) return console.warn(`skip photo: missing ${source}`);
+  fs.mkdirSync(out, { recursive: true });
+  const target = path.join(out, `${path.parse(file).name}.webp`);
+  const fitted = sharp(source)
+    .rotate() // upright, from the EXIF orientation (before the metadata goes)
+    .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true });
+  await webp(fitted).toFile(target);
+  const { width, height } = await sharp(target).metadata();
+  console.log(`photo: ${target} ${width}×${height} (${Math.round(fs.statSync(target).size / 1024)} KB)`);
+}
+
 const only = process.argv.slice(2);
-const extras = ["logos", "documents"];
+const extras = ["logos", "documents", "photos"];
 const unknown = only.filter((slug) => !extras.includes(slug) && !projects.some((project) => project.slug === slug));
 if (unknown.length > 0) {
   console.error(`Unknown slug: ${unknown.join(", ")}`);
@@ -310,3 +340,4 @@ for (const project of projects) {
 }
 if (wanted("logos")) for (const logo of logos) await makeLogo(logo);
 if (wanted("documents")) for (const document of documents) await makeDocument(document);
+if (wanted("photos")) for (const { from, out, files } of photos) for (const file of files) await makePhoto(from, out, file);

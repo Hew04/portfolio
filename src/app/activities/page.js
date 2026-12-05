@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import clsx from "clsx";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import Badge from "@/components/ui/Badge";
@@ -18,6 +19,32 @@ export const metadata = {
 };
 
 const label = "font-mono text-label font-bold text-subtext1 uppercase";
+
+/** The date column: the `period` as written, or the month (with "– Present" while ongoing) */
+function When({ date, period, ongoing }) {
+  // Each part stays whole if the narrow date column wraps: "2017 – 2020 ·" / "2025", "May 2026" / "– Present"
+  if (period) {
+    return period.split(" · ").map((part, i) => (
+      <Fragment key={part}>
+        {i > 0 && " · "}
+        <span className="whitespace-nowrap">{part}</span>
+      </Fragment>
+    ));
+  }
+  return (
+    <>
+      <time dateTime={dateTimeAttr(date)} className="whitespace-nowrap">
+        {formatMonth(date)}
+      </time>
+      {ongoing && (
+        <>
+          {" "}
+          <span className="whitespace-nowrap">– Present</span>
+        </>
+      )}
+    </>
+  );
+}
 
 export default function ActivitiesPage() {
   // Newest first, whatever order the data file uses ("YYYY-MM" strings sort by date)
@@ -42,9 +69,16 @@ export default function ActivitiesPage() {
 
         {/* Same timeline as /education: a 1px ink rail; on md+ the dates sit in their own column */}
         <ol className="relative space-y-10 before:absolute before:inset-y-0 before:left-1.5 before:w-px before:bg-ink md:before:left-42">
-          {timeline.map(({ title, type, organiser, date, ongoing, role, description, gained, image, link }, i) => {
+          {timeline.map(({ title, type, organiser, date, period, ongoing, role, description, gained, images, link }, i) => {
             const id = `activity-${i}`;
-            const when = ongoing ? `${formatMonth(date)} – Present` : formatMonth(date);
+            const when = period ?? (ongoing ? `${formatMonth(date)} – Present` : formatMonth(date));
+            // The lightbox runs in the browser, so resolve image paths (or null) here. Each image's
+            // description is its caption, with the activity and its dates underneath.
+            const items = (images ?? []).map((image) => ({
+              src: publicFileExists(image.src) ? asset(image.src) : null,
+              alt: image.alt,
+              meta: `${title} · ${when}`,
+            }));
             return (
               <li key={`${date}-${title}`} className="relative pl-8 md:grid md:grid-cols-[9rem_1fr] md:gap-x-12 md:pl-0">
                 {/* Marker on the rail: filled while ongoing, hollow once finished (as on /education) */}
@@ -56,23 +90,14 @@ export default function ActivitiesPage() {
                   )}
                 />
                 <p className="mb-3 font-mono text-label font-bold text-link uppercase md:mb-0 md:pt-6 md:text-right">
-                  {/* If it wraps in the narrow date column: "May 2026" / "– Present" */}
-                  <time dateTime={dateTimeAttr(date)} className="whitespace-nowrap">
-                    {formatMonth(date)}
-                  </time>
-                  {ongoing && (
-                    <>
-                      {" "}
-                      <span className="whitespace-nowrap">– Present</span>
-                    </>
-                  )}
+                  <When date={date} period={period} ongoing={ongoing} />
                 </p>
 
                 {/* Display only: the image thumbnail and the link are the only things to click */}
                 <Card
                   as="article"
                   aria-labelledby={id}
-                  className={image ? "sm:grid sm:grid-cols-[1fr_11rem] sm:items-start sm:gap-8" : undefined}
+                  className={items.length > 0 ? "sm:grid sm:grid-cols-[1fr_11rem] sm:items-start sm:gap-8" : undefined}
                 >
                   <div>
                     <Badge>
@@ -117,12 +142,9 @@ export default function ActivitiesPage() {
                     )}
                   </div>
 
-                  {image && (
+                  {items.length > 0 && (
                     <ImageZoom
-                      src={publicFileExists(image.src) ? asset(image.src) : null}
-                      alt={image.alt}
-                      title={title}
-                      meta={[organiser, when].filter(Boolean).join(" · ")}
+                      items={items}
                       sizes="(min-width: 640px) 176px, 100vw"
                       eager={i === 0} // the newest entry's image is on screen as the page opens
                       className="mt-6 sm:mt-0"
