@@ -152,6 +152,10 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 
 - **Sizes.** `md` is at least 44px tall (`min-h-11`), the touch-target size. `sm` is 36px, for dense rows.
 - **Disabled.** 45% opacity and no hover effect.
+  - An action that can never be taken, such as the code of a private repository, uses the same look but isn't a button at all.
+    - It's plain text with the button's classes (`buttonClasses()` from `Button.js`, plus `pointer-events-none opacity-45`), so it isn't focusable and has no press effect.
+    - It shows a `Lock` icon and the label "Private repository", with a small `text-subtext1` line underneath: "The code is in a private repository."
+    - Screen readers hear one sr-only sentence instead ("GitHub repository: private"), not a button they can't use.
 - **Filter chips** (Phase 6). Mono uppercase `text-label` with an ink border and `bg-mantle`. The active chip is filled with ink (`bg-text text-base`); read-aloud uses this same pattern for its guide categories.
   - On `/projects` (`ProjectBrowser`) the chips are a native radio group (Tab reaches the group, arrow keys change the type). They're 44px tall, like the search box beside them. Idle chips have the press effect; the chosen one stays pressed in, with no shadow.
 - **Badges.** `<Badge>` is a small mono uppercase tag with an ink border. It comes as `outline`, `solid` (ink fill) or `primary`.
@@ -197,6 +201,11 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - The dark backdrop is part of the image, so it stays dark in both themes, like a photo.
   - In a case-study gallery, screenshots fill 16:10 boxes, cropped from the top (`object-top`), so the heading of each screen stays visible.
   - Phone apps use `galleryFit: "contain"`: each screen is shown whole in a 4:5 box on `bg-base`, with transparent rounded corners. The lightbox always shows the whole image.
+- **Video** (`<VideoEmbed>`, the case study's "Demo video" section).
+  - Before it plays, a 16:9 poster in the image frame (`rounded-xs border border-ink shadow-press`) shows the project's own thumbnail, with a centred play key: a `primary` printer's key that sinks when the poster is hovered or pressed. The whole poster is one button ("Play the … demo video").
+  - Nothing is requested from YouTube until that click. Then the poster becomes a `youtube-nocookie.com` player with captions on, and focus moves into it.
+  - A small "Watch on YouTube ↗" link underneath opens the normal YouTube page in a new tab, and works without JavaScript.
+  - The sidebar's "Watch demo" button jumps to this section (`#demo-video`) instead of leaving the site.
 - **Project cards.** The eyebrow shows year · type, plus the status badge when there is one. Course · team sits under the title in lighter mono (not bold, like the breadcrumb). On the home page, the featured strip shows the first 3 featured projects, in one row from `lg` up.
 
 ## 7. Motion

@@ -1,18 +1,20 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, CirclePlay, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, CirclePlay, ExternalLink, Lock } from "lucide-react";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import SocialIcon from "@/components/layout/SocialIcon";
 import Badge from "@/components/ui/Badge";
-import Button from "@/components/ui/Button";
+import Button, { buttonClasses } from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Frame from "@/components/ui/Frame";
 import Gallery from "@/components/ui/Gallery";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
+import VideoEmbed from "@/components/ui/VideoEmbed";
 import { asset } from "@/lib/asset";
 import { orderedProjects } from "@/lib/projects";
 import { publicFileExists } from "@/lib/public-file";
+import { youtubeId } from "@/lib/youtube";
 
 // Static export: one page per project is built; any other /projects/… URL is a 404
 export const dynamicParams = false;
@@ -97,6 +99,7 @@ export default async function ProjectPage({ params }) {
     tools,
     gallery,
     galleryFit = "cover",
+    video,
     outcome,
     links = {},
   } = project;
@@ -105,12 +108,14 @@ export default async function ProjectPage({ params }) {
   const previous = orderedProjects[index - 1];
   const next = orderedProjects[index + 1];
 
-  // The gallery runs in the browser, so resolve image paths (or null) here
+  // The gallery and the video poster run in the browser, so resolve image paths (or null) here
   const galleryItems = (gallery ?? []).map((image) => ({
     src: publicFileExists(image.src) ? asset(image.src) : null,
     alt: image.alt,
     title: image.caption,
   }));
+  const videoId = youtubeId(video); // null when there's no video (or the URL isn't YouTube)
+  const poster = publicFileExists(thumbnail?.src) ? asset(thumbnail.src) : null;
 
   return (
     <>
@@ -145,24 +150,37 @@ export default async function ProjectPage({ params }) {
                 </Fact>
               )}
             </dl>
-            {(links.live || links.video || links.github) && (
+            {(links.live || videoId || links.github) && (
               <div className="mt-6 flex flex-col gap-3">
                 {links.live && (
                   <Button href={links.live} className="w-full">
                     Visit live site <ExternalLink aria-hidden="true" size={16} />
                   </Button>
                 )}
-                {links.video && (
-                  // The main action when there's no live site
-                  <Button href={links.video} variant={links.live ? "outline" : "primary"} className="w-full">
+                {videoId && (
+                  // Jumps to the Demo video section below; the main action when there's no live site
+                  <Button href="#demo-video" variant={links.live ? "outline" : "primary"} className="w-full">
                     <CirclePlay aria-hidden="true" size={16} /> Watch demo
                   </Button>
                 )}
-                {links.github && (
-                  <Button href={links.github} variant="outline" className="w-full">
-                    <SocialIcon platform="github" size={16} /> Code on GitHub
-                  </Button>
-                )}
+                {links.github &&
+                  (links.githubPrivate ? (
+                    // Looks like a disabled button (design-language §5) but is plain text: there's nothing to press,
+                    // so it isn't focusable and screen readers hear one short statement instead of an unusable button
+                    <div>
+                      <span className="sr-only">GitHub repository: private</span>
+                      <div aria-hidden="true">
+                        <span className={buttonClasses({ variant: "outline", className: "pointer-events-none w-full opacity-45" })}>
+                          <Lock size={16} /> Private repository
+                        </span>
+                        <p className="mt-2 text-center text-[0.95rem] text-subtext1">The code is in a private repository.</p>
+                      </div>
+                    </div>
+                  ) : (
+                    <Button href={links.github} variant="outline" className="w-full">
+                      <SocialIcon platform="github" size={16} /> Code on GitHub
+                    </Button>
+                  ))}
               </div>
             )}
           </Card>
@@ -213,6 +231,12 @@ export default async function ProjectPage({ params }) {
               fit={galleryFit}
               ratio={galleryFit === "contain" ? "aspect-[4/5]" : "aspect-[16/10]"}
             />
+          </Row>
+        )}
+        {videoId && (
+          // id="demo-video" is the heading, so the sidebar's "Watch demo" link lands on it
+          <Row id="demo-video" title="Demo video">
+            <VideoEmbed id={videoId} title={`${title} demo video`} poster={poster} url={video} />
           </Row>
         )}
         {outcome && (

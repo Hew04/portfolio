@@ -4,12 +4,17 @@
 // /projects lists them newest first; projects from the same year keep the order below.
 // Each project gets a case-study page; any field left empty ("" or []) is simply not shown there.
 //
-// Optional fields, shown on the card and the case study:
-//   course      "CODE 1234 · Course name"
-//   team        "Solo" or "Team of 4"
-//   status      e.g. "In progress", shown as a small badge
+// Optional fields:
+//   course      "CODE 1234 · Course name" (card and case study)
+//   team        "Solo" or "Team of 4" (card and case study)
+//   status      e.g. "In progress", shown as a small badge (card and case study)
 //   galleryFit  "contain" shows gallery images whole instead of cropping them (use it for phone screenshots)
-//   links       live site, GitHub repo, demo video ("Watch demo"); leave "" to hide a link
+//   video       a YouTube URL (youtube.com/watch?v=… or youtu.be/…): adds a "Demo video" section to the
+//               case study, which plays only when clicked, and a "Watch demo" button that jumps to it
+//   links       { live, github }: the live site and the GitHub repo; leave "" to hide a link.
+//               Add `githubPrivate: true` for a private repo: the case study shows a greyed-out
+//               "Private repository" instead of the link. Keep the URL, so making the repo public
+//               only means removing the flag.
 //
 // Images live in public/images/projects/<slug>/, made from the raw screenshots by `npm run images`
 // (scripts/optimize-images.mjs): thumb.webp is the card image and the case study's cover (16:10),
@@ -69,7 +74,12 @@ export const projects = [
       },
     ],
     outcome: "In progress. The current version is live on Vercel.",
-    links: { live: "https://sewabayarzz.vercel.app/", github: "", video: "" }, // the repo belongs to a teammate
+    // The repo is private and belongs to a teammate
+    links: {
+      live: "https://sewabayarzz.vercel.app/",
+      github: "https://github.com/ZeroHazmi/sewabayarzz",
+      githubPrivate: true,
+    },
   },
   {
     slug: "portfolio",
@@ -132,7 +142,7 @@ export const projects = [
       },
     ],
     outcome: "Live on GitHub Pages, and the portfolio I use for internship applications.",
-    links: { live: "https://hew04.github.io/portfolio/", github: "https://github.com/Hew04/portfolio", video: "" },
+    links: { live: "https://hew04.github.io/portfolio/", github: "https://github.com/Hew04/portfolio" },
   },
   {
     slug: "libspace-lite",
@@ -185,7 +195,7 @@ export const projects = [
     ],
     outcome:
       "Delivered all three must-have features plus the optional staff schedule, backed by automated tests and CI. Well received by our lecturer.",
-    links: { live: "", github: "https://github.com/Hew04/libspace-lite", video: "" },
+    links: { live: "", github: "https://github.com/Hew04/libspace-lite" },
   },
   {
     slug: "minimal-task-planner",
@@ -241,7 +251,7 @@ export const projects = [
       },
     ],
     outcome: "A complete, tested MVP for Lab 04, with tasks that persist between launches.",
-    links: { live: "", github: "https://github.com/Hew04/mvp-minimalTaskPlanner", video: "" },
+    links: { live: "", github: "https://github.com/Hew04/mvp-minimalTaskPlanner" },
   },
   {
     slug: "notekeeper",
@@ -292,7 +302,7 @@ export const projects = [
     ],
     outcome:
       "A working MVP with an automated end-to-end test. Notes are kept in memory for now; saving them with Room is the next step.",
-    links: { live: "", github: "https://github.com/Hew04/mvp-notekeeper", video: "" },
+    links: { live: "", github: "https://github.com/Hew04/mvp-notekeeper" },
   },
   {
     slug: "smart-campus-connect",
@@ -334,11 +344,8 @@ export const projects = [
     ],
     outcome:
       "All five services worked together in our live Postman demonstration and recorded demo video. Well received.",
-    links: {
-      live: "",
-      github: "https://github.com/ivankjy123/BITP-3123-Group-Project-Smart-Campus-Connect",
-      video: "https://youtu.be/zjhbY5CMtoQ",
-    },
+    video: "https://www.youtube.com/watch?v=zjhbY5CMtoQ",
+    links: { live: "", github: "https://github.com/ivankjy123/BITP-3123-Group-Project-Smart-Campus-Connect" },
   },
   {
     slug: "syber-kona-burger",
@@ -389,7 +396,7 @@ export const projects = [
     ],
     outcome:
       "Graded A. The evaluators praised its distinctive interface design and that it was built and run on Linux.",
-    links: { live: "", github: "https://github.com/Hew04/Syber-Kona-Burger-Sales-System", video: "" },
+    links: { live: "", github: "https://github.com/Hew04/Syber-Kona-Burger-Sales-System" },
   },
   {
     slug: "sway-dotfiles",
@@ -440,6 +447,6 @@ export const projects = [
       },
     ],
     outcome: "My daily desktop. Building it taught me shell scripting and how the Linux desktop fits together.",
-    links: { live: "", github: "https://github.com/Hew04/dotfile-sway", video: "" },
+    links: { live: "", github: "https://github.com/Hew04/dotfile-sway", githubPrivate: true },
   },
 ];
