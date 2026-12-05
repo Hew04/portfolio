@@ -173,7 +173,13 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - `role="meter"` with `aria-valuemin`/`max`/`now`, the level word as `aria-valuetext`, and a label such as "Mandarin proficiency".
   - Motion: if it's below the fold at load, it fills from empty to its level (0.7s ease-out) the first time it scrolls into view, staggered 80ms per card. Without JavaScript, with reduced motion, or when on screen from the start, it simply shows its level.
   - The blue fill needs 3:1 against the `base` track (non-text contrast): 4.34 in Latte, 7.79 in Mocha.
-- **Disclosure / accordion.** A `+` and `−` mark in mono, in blue, on the right of the summary row.
+- **Disclosure / accordion** (`<Disclosure>`, a native `<details>`). A `+` and `−` mark in mono, in blue, on the right of the summary row.
+  - The whole summary row is the toggle: at least 44px tall, with the global focus ring. Tab reaches it, Enter or Space opens and closes it, and screen readers hear whether it's expanded. No JavaScript.
+  - Closed by default. The row turns blue on hover, like its mark.
+  - Dotted rules (`border-dotted border-surface1`) above and below; a stack of them shares one rule between rows (`divide-y`), and in a card two in a row share one rule too.
+  - Inside a card the summary is a mono uppercase label ("Subject grades", "Leadership & activities (4)", "Projects from my courses (8)"). A count in brackets says how many items are inside. On /education each semester is one: semester, credits · GPA, then a `primary` "Dean’s List" badge, or an `outline` "In progress" one.
+- **Credits meter** (/education). The level meter's printed track, 14px tall: solid `primary` for completed credits, `primary` hatching on `base` for those in progress, the empty track for the rest, each part ended by a 1px ink line. A legend underneath repeats both with their numbers (Completed · 71, In progress · 17). `role="meter"` named by the "Credits" heading, with `aria-valuetext` such as "71 of 120 credits completed, 17 in progress". The numbers are counted from the semester list, never typed in.
+- **Ledgers** (semester course lists, subject grades, projects from courses). Rows separated by dotted rules: course codes in mono, names in the body serif, credits right-aligned in mono.
 
 ## 6. Icons, ornaments and imagery
 
@@ -191,6 +197,7 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - a `§` before `h2`s on long-form pages;
   - a blue 36px bar under eyebrow labels (built into `<SectionHeading>`).
 - **Images.** Frame them like cards: `border border-ink rounded-xs shadow-press`, with `object-cover`.
+  - School and university logos sit whole (`fit="contain"`) on a **white** tile in both themes (`<Frame white>`), because they're drawn on white: on `mantle` or Mocha their white backgrounds would show as boxes. They're 256 × 256 PNGs made by `npm run images -- logos`, and the tile is 64px on phones (above the name) and 72px from `sm` up (beside it).
   - Project thumbnails use a **16:10** ratio (`aspect-[16/10]`), the same as read-aloud's product cards.
   - Every image needs meaningful `alt` text, and file paths go through `asset()`.
 - **Project screenshots** (`npm run images`, see `scripts/optimize-images.mjs`). All are WebP.

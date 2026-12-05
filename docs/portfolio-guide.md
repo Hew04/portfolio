@@ -371,7 +371,7 @@ Information architecture: this is more than the 5 pages the assignment requires,
 ```
 /                 Home           – hero, short intro, highlights, CTA buttons
 /about            About          – bio, interests, languages (with level meters), PERSONAL QUALITIES
-/education        Academic       – ACADEMIC HISTORY timeline (UTeM + previous schools), achievements, certificates
+/education        Academic       – ACADEMIC HISTORY timeline (UTeM + previous schools): results, credits, courses by semester, achievements, projects from courses
 /skills           Skills         – skills grouped by area (languages, web, databases, tools, soft skills)
 /projects         Projects       – WORK PRODUCED: filterable grid (Academic / Personal)
 /projects/[slug]  Project detail – case study: problem, role, process, tools, gallery, outcome, links
@@ -421,6 +421,8 @@ public/cv.pdf            your CV
 3. Run `npm run images`. It writes `thumb.webp` (1600 × 1000) and `1.webp`, `2.webp` … to `public/images/projects/<slug>/`.
 
 To refresh the portfolio's own case-study screenshots, run `npm run screenshots`. It builds the site, captures it with Playwright at 1440 × 900, then runs the image step.
+
+The same script makes the /education logos (`_raw-screenshots/logos/` → 256 × 256 PNGs on white in `public/images/logos/`) and the /activities certificates (page 1 of a PDF in `_raw-screenshots/certificates/` → WebP in `public/images/activities/`, using `pdftoppm` from poppler-utils). Run only those with `npm run images -- logos documents`.
 
 ---
 

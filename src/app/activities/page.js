@@ -1,3 +1,4 @@
+import clsx from "clsx";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
@@ -41,20 +42,33 @@ export default function ActivitiesPage() {
 
         {/* Same timeline as /education: a 1px ink rail; on md+ the dates sit in their own column */}
         <ol className="relative space-y-10 before:absolute before:inset-y-0 before:left-1.5 before:w-px before:bg-ink md:before:left-42">
-          {timeline.map(({ title, type, organiser, date, role, description, gained, image }, i) => {
+          {timeline.map(({ title, type, organiser, date, ongoing, role, description, gained, image, link }, i) => {
             const id = `activity-${i}`;
-            const when = formatMonth(date);
+            const when = ongoing ? `${formatMonth(date)} – Present` : formatMonth(date);
             return (
               <li key={`${date}-${title}`} className="relative pl-8 md:grid md:grid-cols-[9rem_1fr] md:gap-x-12 md:pl-0">
+                {/* Marker on the rail: filled while ongoing, hollow once finished (as on /education) */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-1.5 left-1.5 size-3 -translate-x-1/2 border border-ink bg-base md:top-7 md:left-42"
+                  className={clsx(
+                    "absolute top-1.5 left-1.5 size-3 -translate-x-1/2 border border-ink md:top-7 md:left-42",
+                    ongoing ? "bg-primary" : "bg-base",
+                  )}
                 />
                 <p className="mb-3 font-mono text-label font-bold text-link uppercase md:mb-0 md:pt-6 md:text-right">
-                  <time dateTime={dateTimeAttr(date)}>{when}</time>
+                  {/* If it wraps in the narrow date column: "May 2026" / "– Present" */}
+                  <time dateTime={dateTimeAttr(date)} className="whitespace-nowrap">
+                    {formatMonth(date)}
+                  </time>
+                  {ongoing && (
+                    <>
+                      {" "}
+                      <span className="whitespace-nowrap">– Present</span>
+                    </>
+                  )}
                 </p>
 
-                {/* Display only: the image thumbnail is the one clickable thing */}
+                {/* Display only: the image thumbnail and the link are the only things to click */}
                 <Card
                   as="article"
                   aria-labelledby={id}
@@ -86,6 +100,21 @@ export default function ActivitiesPage() {
                       <h3 className={label}>What I gained</h3>
                       <p className="mt-1.5 max-w-measure">{gained}</p>
                     </div>
+
+                    {link && (
+                      <p className="mt-4">
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[0.95rem] text-link underline decoration-1 hover:decoration-2"
+                        >
+                          {/* The ↗ is drawn here, hidden from screen readers, which hear "(opens in a new tab)" */}
+                          {link.label.replace(/\s*↗$/, "")} <span aria-hidden="true">↗</span>
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </p>
+                    )}
                   </div>
 
                   {image && (
@@ -95,6 +124,7 @@ export default function ActivitiesPage() {
                       title={title}
                       meta={[organiser, when].filter(Boolean).join(" · ")}
                       sizes="(min-width: 640px) 176px, 100vw"
+                      eager={i === 0} // the newest entry's image is on screen as the page opens
                       className="mt-6 sm:mt-0"
                     />
                   )}

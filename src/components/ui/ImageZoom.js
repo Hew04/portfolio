@@ -22,9 +22,10 @@ import Placeholder from "@/components/ui/Placeholder";
  *   meta?: string,    // small caption under the title
  *   ratio?: string,   // Tailwind aspect class for the thumbnail and the lightbox
  *   sizes?: string,   // next/image sizes for the thumbnail
+ *   eager?: boolean,  // load at once instead of lazily: for a thumbnail near the top of the page
  * }} props
  */
-export default function ImageZoom({ src, alt, title, meta, ratio = "aspect-[4/3]", sizes = "100vw", className }) {
+export default function ImageZoom({ src, alt, title, meta, ratio = "aspect-[4/3]", sizes = "100vw", eager = false, className }) {
   const dialog = useRef(null);
   const closeButton = useRef(null);
 
@@ -44,7 +45,11 @@ export default function ImageZoom({ src, alt, title, meta, ratio = "aspect-[4/3]
           className,
         )}
       >
-        {src ? <Image src={src} alt="" fill sizes={sizes} className="object-cover" /> : <Placeholder text={null} />}
+        {src ? (
+          <Image src={src} alt="" fill sizes={sizes} loading={eager ? "eager" : undefined} className="object-cover" />
+        ) : (
+          <Placeholder text={null} />
+        )}
         <span className="absolute right-2 bottom-2 inline-flex size-8 items-center justify-center rounded-xs border border-ink bg-base text-link">
           <ZoomIn aria-hidden="true" size={16} />
         </span>

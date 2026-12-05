@@ -17,7 +17,13 @@
 // 1600 × 1000, so the case study's 16:10 gallery boxes never crop a very wide or tall terminal.
 // Terminal canvases take the exact colour of the screenshot's own corner (the terminal is
 // themed in Mocha too), so no edge shows where the screenshot ends.
+//
+// It also makes the /education logos and the /activities certificates (see `logos` and
+// `documents` below):
+//   npm run images -- logos documents   only these
+// Documents are rendered with pdftoppm (poppler-utils), which must be installed.
 
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
@@ -142,6 +148,22 @@ const projects = [
   },
 ];
 
+// Logos: from _raw-screenshots/logos/ to public/images/logos/, as LOGO × LOGO PNGs with the mark
+// whole and centred on white (the page shows them on a white tile). Their white margins are
+// trimmed first, so every mark gets the same padding. `crop` cuts out part of the file first.
+const LOGO = { size: 256, padding: 12, out: "public/images/logos" };
+const logos = [
+  // The full UTeM logo also has the wordmark and the university's name: keep only the round emblem
+  { file: "utem.png", out: "utem.png", crop: { left: 32, top: 150, width: 200, height: 199 } },
+  { file: "high-school-bm.jpg", out: "high-school-bm.png" },
+  { file: "smk-jalan-damai.jpg", out: "smk-jalan-damai.png" },
+];
+
+// Documents: page 1 of a PDF in _raw-screenshots/, as WebP with the longest side MAX_SIDE
+const documents = [
+  { file: "certificates/fast-offer-beginner.pdf", out: "public/images/activities/fast-offer-beginner.webp" },
+];
+
 /** Reads a raw image, trims it, and (for phones) cuts the corners away. Returns a lossless PNG buffer. */
 async function load(file, { trim = [0, 0, 0, 0], phone = false }) {
   const { width, height } = await sharp(file).metadata();
@@ -241,12 +263,50 @@ async function run(project) {
   console.log(`${project.slug}: ${sources.length} images + thumb (${Math.round(kb)} KB)`);
 }
 
+const WHITE = "#ffffff";
+
+async function makeLogo({ file, out, crop }) {
+  const source = path.join(RAW, "logos", file);
+  if (!fs.existsSync(source)) return console.warn(`skip logo: missing ${source}`);
+  const region = crop ? await sharp(source).extract(crop).toBuffer() : source;
+  const mark = await sharp(region).flatten({ background: WHITE }).trim({ background: WHITE, threshold: 24 }).toBuffer();
+  const inner = LOGO.size - 2 * LOGO.padding;
+  const fitted = await sharp(mark).resize({ width: inner, height: inner, fit: "contain", background: WHITE }).toBuffer();
+  fs.mkdirSync(LOGO.out, { recursive: true });
+  const target = path.join(LOGO.out, out);
+  await sharp(fitted)
+    .extend({ top: LOGO.padding, bottom: LOGO.padding, left: LOGO.padding, right: LOGO.padding, background: WHITE })
+    .png({ palette: true, quality: 100, effort: 10 }) // flat colours: a palette PNG looks the same at a third of the size
+    .toFile(target);
+  console.log(`logo: ${target} (${Math.round(fs.statSync(target).size / 1024)} KB)`);
+}
+
+async function makeDocument({ file, out }) {
+  const source = path.join(RAW, file);
+  if (!fs.existsSync(source)) return console.warn(`skip document: missing ${source}`);
+  // 200 dpi: a US Letter or A4 page comes out over 1600px wide, then it's scaled down
+  const render = spawnSync("pdftoppm", ["-f", "1", "-l", "1", "-r", "200", "-png", "-singlefile", source], {
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  if (render.error || render.status !== 0) {
+    throw new Error(`pdftoppm failed on ${source}: install poppler-utils (${render.error?.message ?? render.stderr})`);
+  }
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  const fitted = sharp(render.stdout).resize({ width: MAX_SIDE, height: MAX_SIDE, fit: "inside", withoutEnlargement: true });
+  await webp(fitted).toFile(out);
+  console.log(`document: ${out} (${Math.round(fs.statSync(out).size / 1024)} KB)`);
+}
+
 const only = process.argv.slice(2);
-const unknown = only.filter((slug) => !projects.some((project) => project.slug === slug));
+const extras = ["logos", "documents"];
+const unknown = only.filter((slug) => !extras.includes(slug) && !projects.some((project) => project.slug === slug));
 if (unknown.length > 0) {
   console.error(`Unknown slug: ${unknown.join(", ")}`);
   process.exit(1);
 }
+const wanted = (name) => only.length === 0 || only.includes(name);
 for (const project of projects) {
-  if (only.length === 0 || only.includes(project.slug)) await run(project);
+  if (wanted(project.slug)) await run(project);
 }
+if (wanted("logos")) for (const logo of logos) await makeLogo(logo);
+if (wanted("documents")) for (const document of documents) await makeDocument(document);
