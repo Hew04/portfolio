@@ -27,7 +27,7 @@ export const activities = [
     ongoing: true,
     role: "Student",
     description:
-      "Completed the Beginner (JLPT N5-level) course from May to September 2026 and earned the Beginner Level certificate. Now taking JLPT N4-level classes.",
+      "I first studied Japanese in my Third Language course at UTeM. Building on that, I completed FAST OFFER’s Beginner (JLPT N5-level) course from May to September 2026 and earned the Beginner Level certificate. Now taking JLPT N4-level classes.",
     gained: "Everyday conversation, plus reading hiragana, katakana and common kanji.",
     image: {
       src: "/images/activities/fast-offer-beginner.webp",

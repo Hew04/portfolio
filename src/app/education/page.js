@@ -2,7 +2,6 @@ import Link from "next/link";
 import clsx from "clsx";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import CreditMeter from "@/components/education/CreditMeter";
-import SemesterList from "@/components/education/SemesterList";
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
 import Disclosure from "@/components/ui/Disclosure";
@@ -14,12 +13,12 @@ import { certificates, education } from "@/data/education";
 import { profile } from "@/data/profile";
 import { asset } from "@/lib/asset";
 import { dateTimeAttr, formatMonth } from "@/lib/dates";
-import { coursesWithProjects, creditProgress } from "@/lib/education";
+import { projectsByCourse } from "@/lib/projects";
 import { publicFileExists } from "@/lib/public-file";
 
 export const metadata = {
   title: "Education",
-  description: `Academic history of ${profile.name}: programmes, results, courses${
+  description: `Academic history of ${profile.name}: programmes, results, credits${
     certificates.length > 0 ? ", achievements and certificates" : " and achievements"
   }.`,
 };
@@ -75,7 +74,7 @@ export default function EducationPage() {
               Where I’ve <em>learned.</em>
             </>
           }
-          lead="My studies so far, with results, courses and achievements."
+          lead="My studies so far, with results and achievements."
         />
 
         {/* Timeline: a 1px ink rail joins the entries; on md+ the years sit in their own column */}
@@ -94,15 +93,12 @@ export default function EducationPage() {
               resultDetails,
               achievements,
               activities,
-              semesters,
-              totalCredits,
+              credits,
+              projectsFromCourses,
             } = school;
             const id = `school-${i}`;
             const ongoing = !endYear;
-            const hasSemesters = semesters?.length > 0;
-            // Counted from the semester list, never typed in
-            const credits = hasSemesters && totalCredits ? creditProgress(semesters) : null;
-            const courseProjects = hasSemesters ? coursesWithProjects(semesters) : [];
+            const courseProjects = projectsFromCourses ? projectsByCourse() : [];
             const projectCount = courseProjects.reduce((sum, { projects }) => sum + projects.length, 0);
 
             return (
@@ -119,137 +115,128 @@ export default function EducationPage() {
                   <Years start={startYear} end={endYear} />
                 </p>
 
-                <article aria-labelledby={id} className="min-w-0 space-y-4">
-                  <Card>
-                    {/* Phones: the logo above the name, so long names keep the card's full width */}
-                    <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
-                      {logo && (
-                        <Frame
-                          src={logo}
-                          alt=""
-                          bare
-                          compact
-                          white
-                          fit="contain"
-                          ratio="aspect-square"
-                          sizes="72px"
-                          className="w-16 shrink-0 rounded-xs border border-ink sm:w-18"
-                        />
-                      )}
-                      <div>
-                        <h2 id={id} className="text-h3">
-                          {institution}
-                        </h2>
-                        <p className="mt-1">{programme}</p>
-                        {faculty && <p className="mt-0.5 text-[0.95rem] text-subtext1">{faculty}</p>}
-                      </div>
+                <Card as="article" aria-labelledby={id} className="min-w-0">
+                  {/* Phones: the logo above the name, so long names keep the card's full width */}
+                  <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
+                    {logo && (
+                      <Frame
+                        src={logo}
+                        alt=""
+                        bare
+                        compact
+                        white
+                        fit="contain"
+                        ratio="aspect-square"
+                        sizes="72px"
+                        className="w-16 shrink-0 rounded-xs border border-ink sm:w-18"
+                      />
+                    )}
+                    <div>
+                      <h2 id={id} className="text-h3">
+                        {institution}
+                      </h2>
+                      <p className="mt-1">{programme}</p>
+                      {faculty && <p className="mt-0.5 text-[0.95rem] text-subtext1">{faculty}</p>}
                     </div>
+                  </div>
 
-                    {(results || current || expectedEnd) && (
-                      <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4">
-                        {results && (
-                          <Fact label="Results">
-                            <Badge variant="solid">{results}</Badge>
-                          </Fact>
-                        )}
-                        {current && <Fact label="Currently">{current}</Fact>}
-                        {expectedEnd && (
-                          <Fact label="Expected graduation">
-                            <time dateTime={dateTimeAttr(expectedEnd)}>{expectedEnd}</time>
-                          </Fact>
-                        )}
-                      </dl>
-                    )}
-
-                    {resultDetails?.length > 0 && (
-                      <Disclosure summary={<span className={toggle}>Subject grades</span>} className={clsx("mt-4", cardDisclosure)}>
-                        <dl className="divide-y divide-dotted divide-surface1">
-                          {resultDetails.map(({ grade, subjects }) => (
-                            <div key={grade} className="grid grid-cols-[3rem_1fr] gap-x-3 py-2">
-                              <dt className="font-mono font-bold">{grade}</dt>
-                              <dd>{subjects.join(", ")}</dd>
-                            </div>
-                          ))}
-                        </dl>
-                      </Disclosure>
-                    )}
-
-                    {credits && (
-                      <div className="mt-5">
-                        <h3 id={`${id}-credits`} className={label}>
-                          Credits
-                        </h3>
-                        <p className="mt-1">
-                          {credits.completed} of {totalCredits} credits completed
-                        </p>
-                        <CreditMeter
-                          completed={credits.completed}
-                          inProgress={credits.inProgress}
-                          total={totalCredits}
-                          labelledBy={`${id}-credits`}
-                          className="mt-2.5"
-                        />
-                      </div>
-                    )}
-
-                    {achievements?.length > 0 && (
-                      <div className="mt-5">
-                        <h3 className={label}>Achievements</h3>
-                        <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-primary">
-                          {achievements.map((achievement) => (
-                            <li key={achievement}>{achievement}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {activities?.length > 0 && (
-                      <Disclosure
-                        summary={<span className={toggle}>Leadership &amp; activities&nbsp;({activities.length})</span>}
-                        className={clsx("mt-5", cardDisclosure)}
-                      >
-                        <ul className="list-disc space-y-1 pl-5 marker:text-primary">
-                          {activities.map((activity) => (
-                            <li key={activity}>{activity}</li>
-                          ))}
-                        </ul>
-                      </Disclosure>
-                    )}
-
-                    {courseProjects.length > 0 && (
-                      <Disclosure
-                        summary={<span className={toggle}>Projects from my courses&nbsp;({projectCount})</span>}
-                        className={clsx("mt-5", cardDisclosure)}
-                      >
-                        <ul className="divide-y divide-dotted divide-surface1">
-                          {courseProjects.map(({ code, name, projects }) => (
-                            <li key={code} className="grid gap-x-6 gap-y-0.5 py-2 sm:grid-cols-2 sm:items-baseline">
-                              <span className="font-mono text-label tracking-[0.14em] text-subtext1 uppercase">
-                                {code} <span aria-hidden="true">·</span> {name}
-                              </span>
-                              <ul className="flex flex-wrap gap-x-5 gap-y-0.5">
-                                {projects.map(({ slug, title }) => (
-                                  <li key={slug}>
-                                    <Link href={`/projects/${slug}`} className="text-link hover:underline">
-                                      {title}
-                                    </Link>
-                                  </li>
-                                ))}
-                              </ul>
-                            </li>
-                          ))}
-                        </ul>
-                      </Disclosure>
-                    )}
-                  </Card>
-
-                  {hasSemesters && (
-                    <Card>
-                      <h3 className={label}>Courses by semester</h3>
-                      <SemesterList semesters={semesters} className="mt-3" />
-                    </Card>
+                  {(results || current || expectedEnd) && (
+                    <dl className="mt-5 flex flex-wrap gap-x-10 gap-y-4">
+                      {results && (
+                        <Fact label="Results">
+                          <Badge variant="solid">{results}</Badge>
+                        </Fact>
+                      )}
+                      {current && <Fact label="Currently">{current}</Fact>}
+                      {expectedEnd && (
+                        <Fact label="Expected graduation">
+                          <time dateTime={dateTimeAttr(expectedEnd)}>{expectedEnd}</time>
+                        </Fact>
+                      )}
+                    </dl>
                   )}
-                </article>
+
+                  {resultDetails?.length > 0 && (
+                    <Disclosure summary={<span className={toggle}>Subject grades</span>} className={clsx("mt-4", cardDisclosure)}>
+                      <dl className="divide-y divide-dotted divide-surface1">
+                        {resultDetails.map(({ grade, subjects }) => (
+                          <div key={grade} className="grid grid-cols-[3rem_1fr] gap-x-3 py-2">
+                            <dt className="font-mono font-bold">{grade}</dt>
+                            <dd>{subjects.join(", ")}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </Disclosure>
+                  )}
+
+                  {credits && (
+                    <div className="mt-5">
+                      <h3 id={`${id}-credits`} className={label}>
+                        Credits
+                      </h3>
+                      <p className="mt-1">
+                        {credits.completed} of {credits.total} credits completed
+                      </p>
+                      <CreditMeter
+                        completed={credits.completed}
+                        inProgress={credits.inProgress}
+                        total={credits.total}
+                        labelledBy={`${id}-credits`}
+                        className="mt-2.5"
+                      />
+                    </div>
+                  )}
+
+                  {achievements?.length > 0 && (
+                    <div className="mt-5">
+                      <h3 className={label}>Achievements</h3>
+                      <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-primary">
+                        {achievements.map((achievement) => (
+                          <li key={achievement}>{achievement}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  {activities?.length > 0 && (
+                    <Disclosure
+                      summary={<span className={toggle}>Leadership &amp; activities&nbsp;({activities.length})</span>}
+                      className={clsx("mt-5", cardDisclosure)}
+                    >
+                      <ul className="list-disc space-y-1 pl-5 marker:text-primary">
+                        {activities.map((activity) => (
+                          <li key={activity}>{activity}</li>
+                        ))}
+                      </ul>
+                    </Disclosure>
+                  )}
+
+                  {courseProjects.length > 0 && (
+                    <Disclosure
+                      summary={<span className={toggle}>Projects from my courses&nbsp;({projectCount})</span>}
+                      className={clsx("mt-5", cardDisclosure)}
+                    >
+                      <ul className="divide-y divide-dotted divide-surface1">
+                        {courseProjects.map(({ code, name, projects }) => (
+                          <li key={code} className="grid gap-x-6 gap-y-0.5 py-2 sm:grid-cols-2 sm:items-baseline">
+                            <span className="font-mono text-label tracking-[0.14em] text-subtext1 uppercase">
+                              {code} <span aria-hidden="true">·</span> {name}
+                            </span>
+                            <ul className="flex flex-wrap gap-x-5 gap-y-0.5">
+                              {projects.map(({ slug, title }) => (
+                                <li key={slug}>
+                                  <Link href={`/projects/${slug}`} className="text-link hover:underline">
+                                    {title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </li>
+                        ))}
+                      </ul>
+                    </Disclosure>
+                  )}
+                </Card>
               </li>
             );
           })}

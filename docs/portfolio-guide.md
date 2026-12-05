@@ -371,7 +371,7 @@ Information architecture: this is more than the 5 pages the assignment requires,
 ```
 /                 Home           – hero, short intro, highlights, CTA buttons
 /about            About          – bio, interests, languages (with level meters), PERSONAL QUALITIES
-/education        Academic       – ACADEMIC HISTORY timeline (UTeM + previous schools): results, credits, courses by semester, achievements, projects from courses
+/education        Academic       – ACADEMIC HISTORY timeline (UTeM + previous schools): results, credits, achievements, projects from courses
 /skills           Skills         – skills grouped by area (languages, web, databases, tools, soft skills)
 /projects         Projects       – WORK PRODUCED: filterable grid (Academic / Personal)
 /projects/[slug]  Project detail – case study: problem, role, process, tools, gallery, outcome, links

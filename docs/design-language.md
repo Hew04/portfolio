@@ -177,9 +177,9 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - The whole summary row is the toggle: at least 44px tall, with the global focus ring. Tab reaches it, Enter or Space opens and closes it, and screen readers hear whether it's expanded. No JavaScript.
   - Closed by default. The row turns blue on hover, like its mark.
   - Dotted rules (`border-dotted border-surface1`) above and below; a stack of them shares one rule between rows (`divide-y`), and in a card two in a row share one rule too.
-  - Inside a card the summary is a mono uppercase label ("Subject grades", "Leadership & activities (4)", "Projects from my courses (8)"). A count in brackets says how many items are inside. On /education each semester is one: semester, credits · GPA, then a `primary` "Dean’s List" badge, or an `outline` "In progress" one.
-- **Credits meter** (/education). The level meter's printed track, 14px tall: solid `primary` for completed credits, `primary` hatching on `base` for those in progress, the empty track for the rest, each part ended by a 1px ink line. A legend underneath repeats both with their numbers (Completed · 71, In progress · 17). `role="meter"` named by the "Credits" heading, with `aria-valuetext` such as "71 of 120 credits completed, 17 in progress". The numbers are counted from the semester list, never typed in.
-- **Ledgers** (semester course lists, subject grades, projects from courses). Rows separated by dotted rules: course codes in mono, names in the body serif, credits right-aligned in mono.
+  - Inside a card the summary is a mono uppercase label ("Subject grades", "Leadership & activities (4)", "Projects from my courses (8)"). A count in brackets says how many items are inside.
+- **Credits meter** (/education). The level meter's printed track, 14px tall: solid `primary` for completed credits, `primary` hatching on `base` for those in progress, the empty track for the rest, each part ended by a 1px ink line. A legend underneath repeats both with their numbers (Completed · 71, In progress · 17). `role="meter"` named by the "Credits" heading, with `aria-valuetext` such as "71 of 120 credits completed, 17 in progress". The numbers come from the entry's `credits: { completed, inProgress, total }` in `src/data/education.js`.
+- **Ledgers** (subject grades, projects from courses). Rows separated by dotted rules: grades and course codes in mono, names in the body serif.
 
 ## 6. Icons, ornaments and imagery
 
