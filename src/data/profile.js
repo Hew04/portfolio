@@ -31,7 +31,18 @@ export const profile = {
     captions: "/media/intro.vtt",
     poster: "/images/intro-poster.jpg",
   },
-  interests: ["TODO: Interest 1", "TODO: Interest 2", "TODO: Interest 3"],
+  // The About page's side card shows these as badges, in this order
+  interests: [
+    "Programming",
+    "Learning & improving",
+    "Linux distros",
+    "Terminal",
+    "TUI apps",
+    "Japanese language",
+    "Anime",
+    "Manga",
+    "Gaming",
+  ],
   // lucide-react 1.x has no brand icons, so `platform` picks a brand SVG in the UI
   socials: [
     { platform: "github", label: "GitHub", href: "https://github.com/TODO" },

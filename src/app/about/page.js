@@ -70,9 +70,10 @@ export default function AboutPage() {
             <div>
               <dt className="font-mono text-label font-bold text-subtext1 uppercase">Interests</dt>
               <dd>
+                {/* li is flex so it's exactly as tall as its badge: the gap is 8px across and down */}
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {profile.interests.map((interest) => (
-                    <li key={interest}>
+                    <li key={interest} className="flex">
                       <Badge>{interest}</Badge>
                     </li>
                   ))}
