@@ -69,6 +69,7 @@ export default function Home() {
               What I <em>bring.</em>
             </>
           }
+          lead="Three strengths, each backed by a project you’ll find below."
         />
         <ul className="grid gap-6 md:grid-cols-3">
           {profile.highlights.map(({ icon, title, text }) => (
