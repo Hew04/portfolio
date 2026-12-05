@@ -10,12 +10,14 @@ export const profile = {
     src: "/images/profile.jpg",
     alt: "Head-and-shoulders portrait of Hew Hao Hnam in a light blue shirt and black tie",
   },
+  // The About page's bio, one string per paragraph (the first gets the drop cap)
   bio: [
-    "TODO: First paragraph of your bio: who you are and what you study.",
-    "TODO: Second paragraph: what you enjoy building and what you're looking for.",
+    "I’m Hew Hao Hnam, a third-year Computer Science (Software Development) student at the Faculty of Information and Communication Technology (FTMK), Universiti Teknikal Malaysia Melaka (UTeM). I was born and raised in Bukit Mertajam, Penang, and now study in Melaka. The ヒュー in my logo and menu is my Japanese nickname, pronounced “hyuu”.",
+    "Right now I’m focused on full-stack web development: building complete applications, from the database to the interface people use. I also like exploring less familiar ground, such as low-level and systems programming, to understand how things work under the hood. I’m looking for an internship where I can learn from experienced developers and contribute to real projects.",
   ],
-  email: "todo@example.com",
-  phone: "TODO: +60 12-345 6789", // set to "" to hide it on /contact
+  email: "hewhaohnam04@gmail.com",
+  // International format, so the "tap to call" link also works from outside Malaysia (011-2312 1289)
+  phone: "+60 11-2312 1289", // set to "" to hide it on /contact
   location: "Bukit Mertajam, Penang",
   // The /contact map (OpenStreetMap) is centred here: the town centre, not your address.
   // To change it, right-click a spot on openstreetmap.org and choose "Show address" to see its coordinates.
@@ -25,16 +27,26 @@ export const profile = {
   // While it's "", the form opens the visitor's email app with the message filled in instead.
   formspreeId: "",
   cv: "/cv.pdf",
-  introVideo: {
-    src: "/media/intro.mp4",
-    captions: "/media/intro.vtt",
-    poster: "/images/intro-poster.jpg",
-  },
-  interests: ["TODO: Interest 1", "TODO: Interest 2", "TODO: Interest 3"],
+  // The About page's side card shows these as badges, in this order
+  interests: [
+    "Programming",
+    "Learning & improving",
+    "Linux distros",
+    "Terminal",
+    "TUI apps",
+    "Japanese language",
+    "Anime",
+    "Manga",
+    "Gaming",
+  ],
   // lucide-react 1.x has no brand icons, so `platform` picks a brand SVG in the UI
   socials: [
-    { platform: "github", label: "GitHub", href: "https://github.com/TODO" },
-    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/TODO" },
+    // Shown in this order in the footer and on /contact. Platforms with an icon: github, linkedin, instagram, facebook, spotify
+    { platform: "github", label: "GitHub", href: "https://github.com/Hew04" },
+    { platform: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/hew-hao-hnam-238568454" },
+    { platform: "instagram", label: "Instagram", href: "https://www.instagram.com/hew0406/" },
+    { platform: "facebook", label: "Facebook", href: "https://www.facebook.com/haohnam.hew/" },
+    { platform: "spotify", label: "Spotify", href: "https://open.spotify.com/user/227osxeu6algvcbufw6kgt2ni" },
   ],
   // The 3-card highlights row on the home page; icon names are from lucide-react
   highlights: [

@@ -4,20 +4,34 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import IconCard from "@/components/ui/IconCard";
+import LevelMeter from "@/components/ui/LevelMeter";
+import MixedText from "@/components/ui/MixedText";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
-import VideoFrame from "@/components/ui/VideoFrame";
+import { languages, levels } from "@/data/languages";
 import { profile } from "@/data/profile";
 import { qualities } from "@/data/qualities";
 
 export const metadata = {
   title: "About",
-  description: `About ${profile.name}: background, interests, an intro video and personal qualities.`,
+  description: `About ${profile.name}: background, interests, the languages I speak and personal qualities.`,
 };
 
-// Editorial drop cap on the first bio paragraph (docs/design-language.md §6)
-const dropCap =
-  "first-letter:float-left first-letter:mt-1.5 first-letter:mr-3 first-letter:font-display first-letter:text-[4rem] first-letter:leading-[0.82] first-letter:text-primary";
+/**
+ * Editorial drop cap for the first bio paragraph (docs/design-language.md §6).
+ * It's a real span rather than ::first-letter, because ::first-letter also enlarges
+ * any punctuation right after the letter: "I’m" would become a big "I’" and then "m".
+ * -mb-1 keeps the indent to two lines of text, at both body sizes (17px and 18px).
+ */
+function DropCap({ children }) {
+  const [first, ...rest] = Array.from(children);
+  return (
+    <>
+      <span className="float-left mt-1.5 mr-3 -mb-1 font-display text-[4rem] leading-[0.82] text-primary">{first}</span>
+      <MixedText>{rest.join("")}</MixedText>
+    </>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -39,9 +53,7 @@ export default function AboutPage() {
           />
           <div className="max-w-measure space-y-4">
             {profile.bio.map((paragraph, i) => (
-              <p key={paragraph} className={i === 0 ? dropCap : undefined}>
-                {paragraph}
-              </p>
+              <p key={paragraph}>{i === 0 ? <DropCap>{paragraph}</DropCap> : <MixedText>{paragraph}</MixedText>}</p>
             ))}
           </div>
         </div>
@@ -59,9 +71,10 @@ export default function AboutPage() {
             <div>
               <dt className="font-mono text-label font-bold text-subtext1 uppercase">Interests</dt>
               <dd>
+                {/* li is flex so it's exactly as tall as its badge: the gap is 8px across and down */}
                 <ul className="mt-2 flex flex-wrap gap-2">
                   {profile.interests.map((interest) => (
-                    <li key={interest}>
+                    <li key={interest} className="flex">
                       <Badge>{interest}</Badge>
                     </li>
                   ))}
@@ -75,24 +88,51 @@ export default function AboutPage() {
         </Card>
       </Section>
 
-      {/* Intro video */}
-      <Section ruled aria-labelledby="video-title" className="grid items-center gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+      {/* Languages: display-only cards, each with a level meter */}
+      <Section ruled aria-labelledby="languages-title">
         <SectionHeading
-          id="video-title"
-          eyebrow="Intro video"
+          id="languages-title"
+          eyebrow="Languages"
           title={
             <>
-              In my <em>own words.</em>
+              Languages I <em>speak.</em>
             </>
           }
-          lead="A short video introduction, with English captions."
+          lead="What I speak, and how well."
         />
-        <VideoFrame
-          src={profile.introVideo.src}
-          captions={profile.introVideo.captions}
-          poster={profile.introVideo.poster}
-          label={`Video introduction by ${profile.name}`}
-        />
+        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {languages.map(({ name, native, nativeLang, level, note, dialects }, i) => (
+            <li key={name}>
+              <Card className="h-full">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-display text-h3">{name}</h3>
+                  <p className="shrink-0 font-mono text-label font-bold text-link uppercase">{level}</p>
+                </div>
+                <p lang={nativeLang} className="mt-1 text-subtext1">
+                  {native}
+                </p>
+                <LevelMeter
+                  value={levels[level]}
+                  max={Math.max(...Object.values(levels))}
+                  label={`${name} proficiency`}
+                  valueText={level}
+                  delay={i * 80}
+                  className="mt-4"
+                />
+                {dialects?.length > 0 && (
+                  <ul aria-label={`${name} I understand`} className="mt-4 flex flex-wrap gap-2">
+                    {dialects.map((dialect) => (
+                      <li key={dialect} className="flex">
+                        <Badge>{dialect}</Badge>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {note && <p className="mt-3 text-subtext1">{note}</p>}
+              </Card>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       {/* Personal qualities */}
@@ -107,7 +147,8 @@ export default function AboutPage() {
           }
           lead="Each quality comes with an example of it in practice."
         />
-        <ul className="grid gap-6 md:grid-cols-3">
+        {/* 2 × 2 from sm up, one column on phones; IconCard is h-full, so cards in a row match in height */}
+        <ul className="grid gap-6 sm:grid-cols-2">
           {qualities.map(({ icon, title, evidence }) => (
             <li key={title}>
               <IconCard icon={icon} title={title} label="In practice">

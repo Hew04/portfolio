@@ -114,6 +114,7 @@ The ink is lighter in dark mode, so the borders and shadows look pressed into th
 | `on-primary` on `primary` (buttons) | 4.91 | 7.79 | 4.5 ✅ |
 | `primary` on `base`, large text only | 4.34 | 7.79 | 3.0 ✅ |
 | `ink` against `base` (borders, focus) | 7.06 | 3.36 | 3.0 ✅ (non-text) |
+| `primary` fill against `base` (level meter) | 4.34 | 7.79 | 3.0 ✅ (non-text) |
 | *Rejected:* `primary` as small text | *4.34* | – | 4.5 ❌ → use `link` |
 | *Rejected:* `subtext0` on `base` | *4.37* | – | 4.5 ❌ → use `subtext1` |
 | *Rejected:* `red` as text on `mantle` | *4.46* | – | 4.5 ❌ → use `danger` |
@@ -162,6 +163,11 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - Errors appear under the field in `text-danger` with a `CircleAlert` icon, and the field's border turns `border-danger`. They're tied to the field with `aria-invalid` and `aria-describedby`.
   - A field is judged once you leave it with something typed in it. Empty required fields are only flagged when you try to send, so tabbing past a field never turns it red. Sending with errors moves focus to the first one.
   - Mark the optional fields "(optional)" rather than starring the required ones.
+- **Level meter** (`<LevelMeter>`, the About page's languages). A printed gauge, not a rounded pill.
+  - A 10px track (`h-2.5 rounded-xs border border-ink bg-base`) split into 3 equal segments by 1px ink lines. The fill is `bg-primary` with square ends and covers 1, 2 or 3 segments (Understand, Conversational, Fluent). No percentages anywhere.
+  - `role="meter"` with `aria-valuemin`/`max`/`now`, the level word as `aria-valuetext`, and a label such as "Mandarin proficiency".
+  - Motion: if it's below the fold at load, it fills from empty to its level (0.7s ease-out) the first time it scrolls into view, staggered 80ms per card. Without JavaScript, with reduced motion, or when on screen from the start, it simply shows its level.
+  - The blue fill needs 3:1 against the `base` track (non-text contrast): 4.34 in Latte, 7.79 in Mocha.
 - **Disclosure / accordion.** A `+` and `−` mark in mono, in blue, on the right of the summary row.
 
 ## 6. Icons, ornaments and imagery
