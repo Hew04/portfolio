@@ -155,6 +155,7 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 - **Filter chips** (Phase 6). Mono uppercase `text-label` with an ink border and `bg-mantle`. The active chip is filled with ink (`bg-text text-base`); read-aloud uses this same pattern for its guide categories.
   - On `/projects` (`ProjectBrowser`) the chips are a native radio group (Tab reaches the group, arrow keys change the type). They're 44px tall, like the search box beside them. Idle chips have the press effect; the chosen one stays pressed in, with no shadow.
 - **Badges.** `<Badge>` is a small mono uppercase tag with an ink border. It comes as `outline`, `solid` (ink fill) or `primary`.
+  - A project's status (e.g. "In progress") is a `primary` badge: beside the year and type on its card, and under "Status" in the case study's facts.
 - **Forms** (contact page).
   - Labels are mono uppercase `text-label text-subtext1`.
   - Inputs use `bg-base border border-ink rounded-xs px-3 py-2.5 font-body`.
@@ -188,6 +189,15 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 - **Images.** Frame them like cards: `border border-ink rounded-xs shadow-press`, with `object-cover`.
   - Project thumbnails use a **16:10** ratio (`aspect-[16/10]`), the same as read-aloud's product cards.
   - Every image needs meaningful `alt` text, and file paths go through `asset()`.
+- **Project screenshots** (`npm run images`, see `scripts/optimize-images.mjs`). All are WebP.
+  - Each thumbnail is exactly 1600 × 1000:
+    - desktop screenshots are cropped to 16:10, keeping the top of the page;
+    - phone screens stand whole, side by side, on Mocha `base` `#1e1e2e`;
+    - terminal screenshots sit whole on their own (Mocha) background.
+  - The dark backdrop is part of the image, so it stays dark in both themes, like a photo.
+  - In a case-study gallery, screenshots fill 16:10 boxes, cropped from the top (`object-top`), so the heading of each screen stays visible.
+  - Phone apps use `galleryFit: "contain"`: each screen is shown whole in a 4:5 box on `bg-base`, with transparent rounded corners. The lightbox always shows the whole image.
+- **Project cards.** The eyebrow shows year · type, plus the status badge when there is one. Course · team sits under the title in lighter mono (not bold, like the breadcrumb). On the home page, the featured strip shows up to 4 cards, 2 × 2 from `md` up.
 
 ## 7. Motion
 

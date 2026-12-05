@@ -93,7 +93,7 @@ export default function ProjectBrowser({ categories, projects }) {
               type="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Title, tag or tool"
+              placeholder="Title, course, tag or tool"
               autoComplete="off"
               spellCheck={false}
               className="h-11 w-full rounded-xs border border-ink bg-base pr-3 pl-10 font-body text-text placeholder:text-subtext1 focus:shadow-press-sm"

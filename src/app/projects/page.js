@@ -7,9 +7,13 @@ import { profile } from "@/data/profile";
 import { projectCategories } from "@/data/projects";
 import { orderedProjects } from "@/lib/projects";
 
+const types = new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(
+  projectCategories.map((category) => category.toLowerCase()),
+);
+
 export const metadata = {
   title: "Projects",
-  description: `Projects by ${profile.name}: ${projectCategories.map((category) => category.toLowerCase()).join(", ")} work, each with a case study.`,
+  description: `Projects by ${profile.name}: ${types} work, each with a case study.`,
 };
 
 export default function ProjectsPage() {
@@ -17,7 +21,18 @@ export default function ProjectsPage() {
   const items = orderedProjects.map((project) => ({
     slug: project.slug,
     category: project.category,
-    text: [project.title, project.summary, project.category, project.year, ...(project.tags ?? []), ...(project.tools ?? [])]
+    text: [
+      project.title,
+      project.summary,
+      project.category,
+      project.year,
+      project.course,
+      project.team,
+      project.status,
+      ...(project.tags ?? []),
+      ...(project.tools ?? []),
+    ]
+      .filter(Boolean)
       .join(" ")
       .toLowerCase(),
     card: <ProjectCard project={project} headingLevel="h2" />,
@@ -37,7 +52,7 @@ export default function ProjectsPage() {
               Things I’ve <em>built.</em>
             </>
           }
-          lead="Academic, freelance and personal projects, newest first. Filter by type or search by title, tag or tool, then select a project to see how it was made."
+          lead="Academic and personal projects, newest first. Filter by type or search by title, course, tag or tool, then select a project to see how it was made."
         />
         <ProjectBrowser categories={projectCategories} projects={items} />
       </Section>
