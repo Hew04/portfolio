@@ -11,7 +11,8 @@
 //   results       the overall result, shown as a badge
 //   resultDetails grades by subject, in a "Subject grades" disclosure under the results:
 //                 [{ grade: "A", subjects: ["Mathematics", …] }, …]
-//   achievements  a bullet list
+//   achievements  a bullet list. An item can also be { text, semesterGpas: [{ semester, gpa }, …] }:
+//                 then it's a disclosure that opens to each semester's GPA, with a gauge out of 4.00
 //   activities    clubs and posts, in a "Leadership & activities (N)" disclosure
 //   credits       { completed, inProgress, total }: the credits meter ("71 of 120 credits completed")
 //   projectsFromCourses
@@ -29,7 +30,17 @@ export const education = [
     expectedEnd: 2028,
     current: "Year 3, Semester 1",
     results: "CGPA 3.99",
-    achievements: ["Dean’s List in all 4 semesters so far (semester GPAs: 4.00, 3.97, 4.00, 4.00)"],
+    achievements: [
+      {
+        text: "Dean’s List in all 4 semesters so far",
+        semesterGpas: [
+          { semester: "Year 1, Semester 1", gpa: 4.0 },
+          { semester: "Year 1, Semester 2", gpa: 3.97 },
+          { semester: "Year 2, Semester 1", gpa: 4.0 },
+          { semester: "Year 2, Semester 2", gpa: 4.0 },
+        ],
+      },
+    ],
     credits: { completed: 71, inProgress: 17, total: 120 },
     projectsFromCourses: true,
   },

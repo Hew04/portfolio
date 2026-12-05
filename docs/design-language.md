@@ -178,7 +178,9 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - Closed by default. The row turns blue on hover, like its mark.
   - Dotted rules (`border-dotted border-surface1`) above and below; a stack of them shares one rule between rows (`divide-y`), and in a card two in a row share one rule too.
   - Inside a card the summary is a mono uppercase label ("Subject grades", "Leadership & activities (4)", "Projects from my courses (8)"). A count in brackets says how many items are inside.
+  - An achievement with details (e.g. "Dean’s List in all 4 semesters so far", opening to each semester's GPA) keeps its sentence in the body serif as the summary, under the "Achievements" label.
 - **Credits meter** (/education). The level meter's printed track, 14px tall: solid `primary` for completed credits, `primary` hatching on `base` for those in progress, the empty track for the rest, each part ended by a 1px ink line. A legend underneath repeats both with their numbers (Completed · 71, In progress · 17). `role="meter"` named by the "Credits" heading, with `aria-valuetext` such as "71 of 120 credits completed, 17 in progress". The numbers come from the entry's `credits: { completed, inProgress, total }` in `src/data/education.js`.
+- **GPA gauges** (/education, inside the Dean’s List disclosure). One per semester, in the credits meter's style: the 14px track with a solid `primary` fill up to the GPA, out of 4.00, ended by a 1px ink line unless full. The GPA is written beside it ("GPA 3.97", mono), so the gauge is `aria-hidden` and screen readers hear "Year 1, Semester 2: GPA 3.97". Phones: semester and GPA on one line, the gauge under them; from `sm`: semester | gauge | GPA in one row.
 - **Ledgers** (subject grades, projects from courses). Rows separated by dotted rules: grades and course codes in mono, names in the body serif.
 
 ## 6. Icons, ornaments and imagery
