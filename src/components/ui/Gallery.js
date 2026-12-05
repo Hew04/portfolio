@@ -3,8 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import clsx from "clsx";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import Lightbox from "@/components/ui/Lightbox";
 import Placeholder from "@/components/ui/Placeholder";
@@ -33,7 +31,6 @@ export default function Gallery({ items, label, ratio = "aspect-[7/5]", fit = "c
   const closeButton = useRef(null);
   const [index, setIndex] = useState(0);
   const current = items[index];
-  const many = items.length > 1;
 
   const open = (i) => {
     setIndex(i);
@@ -108,26 +105,9 @@ export default function Gallery({ items, label, ratio = "aspect-[7/5]", fit = "c
         closeRef={closeButton}
         item={current}
         ratio={ratio}
-        onKeyDown={(event) => {
-          if (!many) return;
-          if (event.key === "ArrowLeft") step(-1);
-          if (event.key === "ArrowRight") step(1);
-        }}
-        controls={
-          many && (
-            <>
-              <p aria-live="polite" className="mr-2 font-mono text-label font-bold text-subtext1 uppercase">
-                {index + 1} / {items.length}
-              </p>
-              <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Previous image">
-                <ChevronLeft aria-hidden="true" size={18} />
-              </Button>
-              <Button variant="outline" size="icon" onClick={() => step(1)} aria-label="Next image">
-                <ChevronRight aria-hidden="true" size={18} />
-              </Button>
-            </>
-          )
-        }
+        index={index}
+        count={items.length}
+        onStep={step}
       />
     </>
   );
