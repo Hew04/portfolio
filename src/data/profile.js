@@ -1,4 +1,3 @@
-// Replace the remaining "TODO: …" values with your real details.
 // File paths are relative to `public/`; wrap them in `asset()` when rendering.
 
 export const profile = {
@@ -50,8 +49,20 @@ export const profile = {
   ],
   // The 3-card highlights row on the home page; icon names are from lucide-react
   highlights: [
-    { icon: "Code", title: "TODO: Highlight 1", text: "TODO: Short supporting sentence." },
-    { icon: "Palette", title: "TODO: Highlight 2", text: "TODO: Short supporting sentence." },
-    { icon: "Users", title: "TODO: Highlight 3", text: "TODO: Short supporting sentence." },
+    {
+      icon: "MonitorSmartphone",
+      title: "Web & mobile apps",
+      text: "I build complete apps with Next.js and TypeScript on the web and Kotlin on Android, backed by real databases, such as LibSpace Lite and the SewaBayarzz transaction module.",
+    },
+    {
+      icon: "Network",
+      title: "Backend & distributed systems",
+      text: "Java services that talk over REST, SOAP and TCP sockets, like my SmartCampus Connect modules, and a C++ and MySQL sales system that earned an A.",
+    },
+    {
+      icon: "Terminal",
+      title: "At home on Linux",
+      text: "A daily Linux user who lives in the terminal: my own Sway desktop, Bash helper scripts, and a self-hosted NAS running Docker and Podman.",
+    },
   ],
 };
