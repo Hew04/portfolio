@@ -25,7 +25,7 @@ export const profile = {
   // The contact form sends through Formspree once this is set: create a free form at
   // https://formspree.io and paste its ID (the part after /f/ in the form's URL, e.g. "xyzabcd").
   // While it's "", the form opens the visitor's email app with the message filled in instead.
-  formspreeId: "",
+  formspreeId: "xaejwrrd",
   cv: "/cv.pdf",
   // The About page's side card shows these as badges, in this order
   interests: [
