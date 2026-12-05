@@ -10,9 +10,10 @@ export const profile = {
     src: "/images/profile.jpg",
     alt: "Head-and-shoulders portrait of Hew Hao Hnam in a light blue shirt and black tie",
   },
+  // The About page's bio, one string per paragraph (the first gets the drop cap)
   bio: [
-    "TODO: First paragraph of your bio: who you are and what you study.",
-    "TODO: Second paragraph: what you enjoy building and what you're looking for.",
+    "I’m Hew Hao Hnam, a third-year Computer Science (Software Development) student at the Faculty of Information and Communication Technology (FTMK), Universiti Teknikal Malaysia Melaka (UTeM). I was born and raised in Bukit Mertajam, Penang, and now study in Melaka. The ヒュー in my logo and menu is my Japanese nickname, pronounced “hyuu”.",
+    "Right now I’m focused on full-stack web development: building complete applications, from the database to the interface people use. I also like exploring less familiar ground, such as low-level and systems programming, to understand how things work under the hood. I’m looking for an internship where I can learn from experienced developers and contribute to real projects.",
   ],
   email: "todo@example.com",
   phone: "TODO: +60 12-345 6789", // set to "" to hide it on /contact

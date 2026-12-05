@@ -4,6 +4,7 @@ import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
 import IconCard from "@/components/ui/IconCard";
+import MixedText from "@/components/ui/MixedText";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import VideoFrame from "@/components/ui/VideoFrame";
@@ -15,9 +16,21 @@ export const metadata = {
   description: `About ${profile.name}: background, interests, an intro video and personal qualities.`,
 };
 
-// Editorial drop cap on the first bio paragraph (docs/design-language.md §6)
-const dropCap =
-  "first-letter:float-left first-letter:mt-1.5 first-letter:mr-3 first-letter:font-display first-letter:text-[4rem] first-letter:leading-[0.82] first-letter:text-primary";
+/**
+ * Editorial drop cap for the first bio paragraph (docs/design-language.md §6).
+ * It's a real span rather than ::first-letter, because ::first-letter also enlarges
+ * any punctuation right after the letter: "I’m" would become a big "I’" and then "m".
+ * -mb-1 keeps the indent to two lines of text, at both body sizes (17px and 18px).
+ */
+function DropCap({ children }) {
+  const [first, ...rest] = Array.from(children);
+  return (
+    <>
+      <span className="float-left mt-1.5 mr-3 -mb-1 font-display text-[4rem] leading-[0.82] text-primary">{first}</span>
+      <MixedText>{rest.join("")}</MixedText>
+    </>
+  );
+}
 
 export default function AboutPage() {
   return (
@@ -39,9 +52,7 @@ export default function AboutPage() {
           />
           <div className="max-w-measure space-y-4">
             {profile.bio.map((paragraph, i) => (
-              <p key={paragraph} className={i === 0 ? dropCap : undefined}>
-                {paragraph}
-              </p>
+              <p key={paragraph}>{i === 0 ? <DropCap>{paragraph}</DropCap> : <MixedText>{paragraph}</MixedText>}</p>
             ))}
           </div>
         </div>
