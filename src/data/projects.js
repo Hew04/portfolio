@@ -92,10 +92,9 @@ export const projects = [
     team: "Solo",
     summary:
       "This website: a multi-page portfolio built around HCI principles, with a letterpress-inspired design and Catppuccin light and dark themes.",
-    // TODO: placeholder screenshots from `npm run screenshots`; retake them once the other pages are final
     thumbnail: {
       src: "/images/projects/portfolio/thumb.webp",
-      alt: "This portfolio’s home page in the light theme: the greeting “Hi, I’m Hew Hao Hnam.”, a View projects button and my photo.",
+      alt: "This portfolio’s home page in the light theme: the greeting “Hi, I’m Hew Hao Hnam.”, About me, View projects and Download CV buttons, and my photo.",
     },
     tags: ["Next.js", "React", "Tailwind CSS", "Formspree"],
     role: "Designed and built the whole site: information architecture, design system, every page, and deployment.",
@@ -113,7 +112,7 @@ export const projects = [
     gallery: [
       {
         src: "/images/projects/portfolio/1.webp",
-        alt: "Home page in the light theme: my title and location, the greeting “Hi, I’m Hew Hao Hnam.” in large serif type with my name in italic blue, a View projects button and my photo.",
+        alt: "Home page in the light theme: my title and location, the greeting “Hi, I’m Hew Hao Hnam.” in large serif type with my name in italic blue, my Kaizen motto, About me, View projects and Download CV buttons, and my photo, with the “What I bring” section starting below.",
         caption: "Home, light theme",
       },
       {
@@ -123,22 +122,22 @@ export const projects = [
       },
       {
         src: "/images/projects/portfolio/3.webp",
-        alt: "About page: my bio with a large blue drop cap, beside a Quick facts card with my location, current studies and interests.",
+        alt: "About page: my bio with a large blue drop cap, beside a card with where I’m based, what I’m studying, my interests as badges and a Get in touch button.",
         caption: "About",
       },
       {
         src: "/images/projects/portfolio/4.webp",
-        alt: "Skills page: cards grouping my skills by area, such as programming languages, frameworks and databases, with the most-used skills as filled blue badges.",
+        alt: "Skills page: cards grouping my skills by area, such as programming languages, frameworks, databases, testing and Linux, with the most-used skills as filled blue badges.",
         caption: "Skills",
       },
       {
         src: "/images/projects/portfolio/5.webp",
-        alt: "Projects page: filter chips for each project type, a search box and a grid of project cards.",
+        alt: "Projects page: All, Academic and Personal filter chips with their counts, a search box, and project cards showing each project’s screenshot, year, type, course and team.",
         caption: "Projects",
       },
       {
         src: "/images/projects/portfolio/6.webp",
-        alt: "Education page: a timeline of programmes, each card listing results, key courses and achievements.",
+        alt: "Education page: a timeline that starts with UTeM, showing my CGPA, current semester and expected graduation, a credits meter at 71 of 120 credits completed, and expandable Dean’s List and Projects from my courses rows.",
         caption: "Education",
       },
     ],
@@ -470,7 +469,7 @@ export const projects = [
     featured: true,
     title: "Sway Desktop Dotfiles",
     category: "Personal",
-    year: 2026, // TODO: confirm year
+    year: 2026,
     team: "Solo",
     summary:
       "My keyboard-driven Sway (Wayland) desktop on Fedora, with every tool themed in Catppuccin Mocha and helper scripts written in Bash.",

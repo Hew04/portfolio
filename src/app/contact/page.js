@@ -85,7 +85,7 @@ export default function ContactPage() {
             )}
 
             {hasCv && (
-              <Button href={profile.cv} download className="mt-8 w-full">
+              <Button href={profile.cv} download={profile.cvFileName} className="mt-8 w-full">
                 <Download aria-hidden="true" size={16} /> Download CV
               </Button>
             )}

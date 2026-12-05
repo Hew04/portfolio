@@ -38,17 +38,19 @@ export default function Home() {
           <p className={`mt-6 max-w-[52ch] text-lead text-subtext1 ${rise} [animation-delay:280ms]`}>
             <MixedText>{profile.tagline}</MixedText>
           </p>
-          {/* On phones each button grows to fill its line, so when they wrap the rows stay even */}
-          <div className={`mt-8 flex flex-wrap gap-4 ${rise} [animation-delay:400ms]`}>
-            <Button href="/about" variant="outline" className="grow sm:grow-0">
+          {/* Phones: each button grows to fill its line, so when they wrap the rows stay even.
+              sm+: a two-column grid only as wide as it needs to be: About me and View projects
+              are equal (each as wide as the wider one), and Download CV spans both underneath. */}
+          <div className={`mt-8 flex flex-wrap gap-4 sm:grid sm:w-fit sm:grid-cols-2 ${rise} [animation-delay:400ms]`}>
+            <Button href="/about" variant="outline" className="grow">
               <UserRound aria-hidden="true" size={16} /> About me
             </Button>
             {/* The main action: the only filled button */}
-            <Button href="/projects" className="grow sm:grow-0">
+            <Button href="/projects" className="grow">
               View projects <ArrowRight aria-hidden="true" size={16} />
             </Button>
             {hasCv && (
-              <Button href={profile.cv} variant="outline" download className="grow sm:grow-0">
+              <Button href={profile.cv} variant="outline" download={profile.cvFileName} className="grow sm:col-span-2">
                 <Download aria-hidden="true" size={16} /> Download CV
               </Button>
             )}

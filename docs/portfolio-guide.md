@@ -359,7 +359,7 @@ body { background: var(--base); color: var(--text); transition: background-color
 Then you can use classes such as `bg-base`, `bg-mantle`, `text-subtext0`, `bg-primary text-on-primary` and `border-surface0`.
 
 Prompt:
-> Using `docs/design-language.md` and the tokens in `globals.css`, set up the fonts with `next/font` to match the design language, wrap the app in a `next-themes` ThemeProvider (attribute="class", defaultTheme="system"), and create reusable UI primitives in `src/components/ui/`: `Button` (primary, outline, ghost), `Card`, `Section` (consistent max-width and vertical rhythm), `Badge`, `SectionHeading`. Make a temporary `/styleguide` page that shows them in both themes.
+> Using `docs/design-language.md` and the tokens in `globals.css`, set up the fonts with `next/font` to match the design language, wrap the app in a `next-themes` ThemeProvider (attribute="class", defaultTheme="system"), and create reusable UI primitives in `src/components/ui/`: `Button` (primary, outline, ghost), `Card`, `Section` (consistent max-width and vertical rhythm), `Badge`, `SectionHeading`. Document each one in `docs/design-language.md`.
 
 ### Phase 5: layout (`feat/layout`)
 > Build `Navbar` (logo/name, links to all pages with the active-page highlighted, theme toggle with sun/moon icon, mobile hamburger menu with accessible aria attributes), `Footer` (social icons, email, copyright, "back to top"), a skip-to-content link, and a breadcrumb component for inner pages. Put them in `src/app/layout.js`. Add page `metadata` for SEO.
