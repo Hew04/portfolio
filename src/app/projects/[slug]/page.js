@@ -69,9 +69,6 @@ function Row({ id, title, children }) {
       className="grid gap-x-12 gap-y-3 border-b border-dotted border-surface1 py-8 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-[12rem_1fr]"
     >
       <h2 id={id} className="text-h3">
-        <span aria-hidden="true" className="mr-2 text-link">
-          §
-        </span>
         {title}
       </h2>
       <div className="min-w-0">{children}</div>
