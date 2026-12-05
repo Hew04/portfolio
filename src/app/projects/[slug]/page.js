@@ -99,6 +99,7 @@ export default async function ProjectPage({ params }) {
     tools,
     gallery,
     galleryFit = "cover",
+    galleryShape = "landscape",
     video,
     outcome,
     links = {},
@@ -224,12 +225,12 @@ export default async function ProjectPage({ params }) {
         {galleryItems.length > 0 && (
           <Row id="gallery-title" title="Gallery">
             <p className="mb-5 text-subtext1">Select an image to see it larger.</p>
-            {/* Phone screens are tall: whole, in portrait boxes. Desktop screenshots fill 16:10 boxes. */}
+            {/* 16:10 boxes like the thumbnails; phone screens are tall, so they get portrait boxes */}
             <Gallery
               items={galleryItems}
               label={`${title} images`}
               fit={galleryFit}
-              ratio={galleryFit === "contain" ? "aspect-[4/5]" : "aspect-[16/10]"}
+              ratio={galleryShape === "portrait" ? "aspect-[4/5]" : "aspect-[16/10]"}
             />
           </Row>
         )}

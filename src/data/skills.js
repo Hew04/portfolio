@@ -96,7 +96,7 @@ export const skills = [
   {
     category: "Design & Media",
     icon: "Palette",
-    items: ["Figma", "Wireframing", "Photoshop", "Canva", "Premiere Pro", "Clipchamp"],
+    items: ["Figma", "Wireframing", "Photoshop", "Canva", "Premiere Pro", "Adobe Animate", "Audition", "Clipchamp"],
   },
   {
     category: "Japanese",
