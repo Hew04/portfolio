@@ -201,7 +201,6 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 - **Typographic ornaments.** These carry the print feel:
   - `·` separators in metadata (`2025 · Academic · React`);
   - `/` in breadcrumbs;
-  - a `§` before `h2`s on long-form pages;
   - a blue 36px bar under eyebrow labels (built into `<SectionHeading>`).
 - **Images.** Frame them like cards: `border border-ink rounded-xs shadow-press`, with `object-cover`.
   - An activity's photos (`<ImageZoom items>`): the first is the thumbnail, a pressable 4:3 button with a zoom badge at the bottom right. With more than one, a "1 / 6" mono badge sits at the bottom left, and the lightbox steps through them (← / →, or the previous / next keys). Each photo's description is its caption, with the activity and its dates under it. Photos are WebP with all metadata (including location) stripped.
