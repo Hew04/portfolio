@@ -40,8 +40,8 @@ export default function Home() {
           </p>
           {/* Phones: each button grows to fill its line, so when they wrap the rows stay even.
               sm+: a two-column grid only as wide as it needs to be: About me and View projects
-              are equal (each as wide as the wider one), and Download CV spans both underneath. */}
-          <div className={`mt-8 flex flex-wrap gap-4 sm:grid sm:w-fit sm:grid-cols-2 ${rise} [animation-delay:400ms]`}>
+              keep their own widths side by side, and Download CV spans both underneath. */}
+          <div className={`mt-8 flex flex-wrap gap-4 sm:grid sm:w-fit sm:grid-cols-[auto_auto] ${rise} [animation-delay:400ms]`}>
             <Button href="/about" variant="outline" className="grow">
               <UserRound aria-hidden="true" size={16} /> About me
             </Button>
