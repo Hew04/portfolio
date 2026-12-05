@@ -19,7 +19,7 @@ export const languages = [
     native: "日本語",
     nativeLang: "ja",
     level: "Conversational",
-    note: "Comfortable with everyday conversation",
+    note: "Comfortable with everyday conversation; taking JLPT N4 classes",
   },
   {
     name: "Chinese dialects",
