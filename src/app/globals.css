@@ -68,10 +68,11 @@
    ============================================================ */
 @theme {
   /* Fonts: the variables come from next/font in src/app/layout.js. Noto Sans JP
-     follows each main font, so Japanese (ヒュー, 改善) looks the same everywhere. */
-  --font-display: var(--font-fraunces), var(--font-noto-sans-jp), "Hoefler Text", "Times New Roman", serif;
-  --font-body: var(--font-source-serif), var(--font-noto-sans-jp), Georgia, serif;
-  --font-mono: var(--font-space-mono), var(--font-noto-sans-jp), ui-monospace, SFMono-Regular, monospace;
+     follows each main font, so Japanese (ヒュー, 改善) looks the same everywhere;
+     Noto Sans SC then covers simplified Chinese characters Japanese fonts lack (华, 话). */
+  --font-display: var(--font-fraunces), var(--font-noto-sans-jp), var(--font-noto-sans-sc), "Hoefler Text", "Times New Roman", serif;
+  --font-body: var(--font-source-serif), var(--font-noto-sans-jp), var(--font-noto-sans-sc), Georgia, serif;
+  --font-mono: var(--font-space-mono), var(--font-noto-sans-jp), var(--font-noto-sans-sc), ui-monospace, SFMono-Regular, monospace;
   /* Brand: the navbar nickname ヒュー (loaded at weight 900 only, so use font-black) */
   --font-brand: var(--font-noto-serif-jp), var(--font-noto-sans-jp), serif;
   /* Type scale: text-hero, text-h1, text-h2, text-h3, text-lead, text-button, text-label */
@@ -150,6 +151,11 @@
   }
 
   a { text-underline-offset: 3px; }
+
+  /* Text marked as Chinese (lang="zh-Hans") takes every character from Noto Sans SC.
+     Otherwise characters Japanese also uses (客, 家) would come from Noto Sans JP and
+     the rest (话) from Noto Sans SC, mixing two glyph styles in one word. */
+  :lang(zh) { font-family: var(--font-noto-sans-sc), var(--font-noto-sans-jp), sans-serif; }
 
   /* In the base layer so a utility (e.g. focus:outline-none) can still override it */
   :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 2px; }

@@ -26,11 +26,6 @@ export const profile = {
   // While it's "", the form opens the visitor's email app with the message filled in instead.
   formspreeId: "",
   cv: "/cv.pdf",
-  introVideo: {
-    src: "/media/intro.mp4",
-    captions: "/media/intro.vtt",
-    poster: "/images/intro-poster.jpg",
-  },
   // The About page's side card shows these as badges, in this order
   interests: [
     "Programming",

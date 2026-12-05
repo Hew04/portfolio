@@ -16,8 +16,9 @@
 - Only use the semantic tokens in `globals.css` (bg-base, text-text, bg-primary …) — never raw hex in components
   - No `dark:` variants in components: the tokens switch with the theme
   - Small blue text (links, ghost buttons) is `text-link`, not `text-primary`; muted text is `text-subtext1`, not `text-subtext0` (AA contrast in Latte)
-- Build pages from the primitives in `src/components/ui/` (Button, Card, Section, SectionHeading, Badge, Frame, VideoFrame, Icon, IconCard); `/styleguide` shows them in both themes
-  - Images: `<Frame src="/images/…" alt="…">` (`fit="contain"` for logos/documents, `alt=""` when decorative), videos: `<VideoFrame src captions poster label>`. Both add asset() themselves and show a placeholder until the file exists. Icon names from data: `<Icon name="Palette">`. All server-only
+- Build pages from the primitives in `src/components/ui/` (Button, Card, Section, SectionHeading, Badge, Frame, Icon, IconCard, LevelMeter); `/styleguide` shows them in both themes
+  - Images: `<Frame src="/images/…" alt="…">` (`fit="contain"` for logos/documents, `alt=""` when decorative). It adds asset() itself and shows a placeholder until the file exists. Icon names from data: `<Icon name="Palette">`. Both server-only
+  - Levels (e.g. languages): `<LevelMeter value max label valueText delay>`, a segmented role="meter" gauge with no percentages (client component)
   - Image grid + lightbox: `<Gallery items label>`; a single thumbnail that opens larger: `<ImageZoom src alt title meta>`. Both are client components built on `Lightbox` (native `<dialog>`), so the page must pass each `src` already resolved: `publicFileExists(p) ? asset(p) : null`
   - Dates from data are `"YYYY-MM"`; show them with `formatMonth()` and `<time dateTime={dateTimeAttr(…)}>` from `@/lib/dates`
   - Don't override a primitive's built-in spacing with clashing classes (`className="p-0"` vs `p-6`): CSS order decides, not class order. Add a prop instead (e.g. `<Card flush>`)

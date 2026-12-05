@@ -3,6 +3,7 @@ import Breadcrumb from "@/components/layout/Breadcrumb";
 import Badge from "@/components/ui/Badge";
 import Button from "@/components/ui/Button";
 import Card from "@/components/ui/Card";
+import LevelMeter from "@/components/ui/LevelMeter";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 
@@ -98,6 +99,22 @@ function Specimen({ theme, label }) {
         <Badge variant="solid">Solid</Badge>
         <Badge variant="primary">Primary</Badge>
       </div>
+
+      {/* Level meters: 1, 2 and 3 of 3 segments */}
+      <dl className="mt-10 grid max-w-sm gap-4">
+        {[
+          ["Understand", 1],
+          ["Conversational", 2],
+          ["Fluent", 3],
+        ].map(([word, value]) => (
+          <div key={word}>
+            <dt className="font-mono text-label font-bold text-link uppercase">{word}</dt>
+            <dd className="mt-1.5">
+              <LevelMeter value={value} label={`Example level: ${word}`} valueText={word} />
+            </dd>
+          </div>
+        ))}
+      </dl>
 
       {/* Cards */}
       <div className="mt-10 grid gap-6 sm:grid-cols-2">
