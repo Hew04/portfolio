@@ -42,3 +42,6 @@ next-env.d.ts
 
 # original screenshots: `npm run images` turns them into public/images/projects/
 _raw-screenshots/
+
+# the HCI submission PDF and its screenshots: `npm run submission` makes them, never committed
+_submission/
