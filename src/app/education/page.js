@@ -2,6 +2,7 @@ import Link from "next/link";
 import clsx from "clsx";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import CreditMeter from "@/components/education/CreditMeter";
+import GpaMeter from "@/components/education/GpaMeter";
 import Badge from "@/components/ui/Badge";
 import Card from "@/components/ui/Card";
 import Disclosure from "@/components/ui/Disclosure";
@@ -99,6 +100,9 @@ export default function EducationPage() {
             const id = `school-${i}`;
             const ongoing = !endYear;
             const courseProjects = projectsFromCourses ? projectsByCourse() : [];
+            // Plain achievements are bullets; those with semester GPAs are disclosures
+            const plainAchievements = (achievements ?? []).filter((item) => typeof item === "string");
+            const gpaAchievements = (achievements ?? []).filter((item) => typeof item !== "string");
             const projectCount = courseProjects.reduce((sum, { projects }) => sum + projects.length, 0);
 
             return (
@@ -190,11 +194,33 @@ export default function EducationPage() {
                   {achievements?.length > 0 && (
                     <div className="mt-5">
                       <h3 className={label}>Achievements</h3>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-primary">
-                        {achievements.map((achievement) => (
-                          <li key={achievement}>{achievement}</li>
-                        ))}
-                      </ul>
+                      {plainAchievements.length > 0 && (
+                        <ul className="mt-2 list-disc space-y-1 pl-5 marker:text-primary">
+                          {plainAchievements.map((achievement) => (
+                            <li key={achievement}>{achievement}</li>
+                          ))}
+                        </ul>
+                      )}
+                      {/* Opens to each semester's GPA with a gauge. Phones: semester and GPA on one
+                          line, the gauge under them; sm+: semester | gauge | GPA in one row */}
+                      {gpaAchievements.map(({ text, semesterGpas }) => (
+                        <Disclosure key={text} summary={text} className={clsx("mt-2", cardDisclosure)}>
+                          <ul className="divide-y divide-dotted divide-surface1">
+                            {semesterGpas.map(({ semester, gpa }) => (
+                              <li
+                                key={semester}
+                                className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 py-2.5 sm:grid-cols-[11rem_1fr_auto]"
+                              >
+                                <span>{semester}</span>
+                                <span className="font-mono text-[0.95rem] whitespace-nowrap tabular-nums sm:col-start-3 sm:row-start-1">
+                                  <span className="sr-only">: </span>GPA {gpa.toFixed(2)}
+                                </span>
+                                <GpaMeter gpa={gpa} className="col-span-2 sm:col-span-1 sm:col-start-2 sm:row-start-1" />
+                              </li>
+                            ))}
+                          </ul>
+                        </Disclosure>
+                      ))}
                     </div>
                   )}
 
