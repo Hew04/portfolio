@@ -38,7 +38,12 @@ Everything below is implemented as tokens in `src/app/globals.css` and as compon
   - The site name is set in Fraunces at 600 weight, about 1.35rem, with tight tracking.
   - Navigation links are mono uppercase, `text-label tracking-widest`.
   - The active page gets a 1px ink underline (`border-b border-ink`). Hovering a link turns it blue with a blue underline.
-- **Mobile menu (below 1024px).** The nav collapses behind a two-line hamburger icon, which rotates into an ✕ when the menu is open. The open menu stacks full-width links separated by thin rules, and the current page gets a blue left bar. read-aloud collapses at 640px, but seven links plus a name need about 770px, so this site collapses at `lg`.
+- **Mobile menu (below 1024px).** The nav collapses behind a two-line hamburger icon, which rotates into an ✕ when the menu is open. read-aloud collapses at 640px, but seven links plus a name need about 770px, so this site collapses at `lg`.
+  - The open menu is a letterpress card floating over the page, just below the header, so opening it never moves the content. It's inset by the page gutters (`mx-4 sm:mx-7`), 0.5rem below the header's rule, with `rounded-xs border border-ink bg-mantle shadow-press` (opaque, unlike the translucent header).
+  - Inside, the links stack as 48px mono uppercase rows separated by thin rules, and the current page gets a blue left bar.
+  - On a short screen (a phone in landscape) the card scrolls inside itself: its height stops 1rem above the bottom of the viewport.
+  - It opens with a quick fade and 4px drop (`motion-safe:animate-drop`, 150ms ease-out), and doesn't move at all with reduced motion.
+  - It closes with the ✕, with Esc (focus goes back to the button), by choosing a link, by clicking or tapping outside it, when focus leaves it (e.g. tabbing past the last link) and when the window widens to `lg`.
 - **Page head (inner pages).** Each inner page opens with an eyebrow label, a large `h1` with an italic accent phrase and a lead paragraph, followed by a 1px ink rule. `<SectionHeading as="h1">` produces this.
 - **Breadcrumb.** Mono uppercase at `text-label` size, in `text-subtext1`, with `/` separators in `text-overlay0`.
 - **Footer ("colophon").** A 1px ink rule on top, then centred mono text at about 0.78rem with wide-tracked uppercase links.
@@ -223,6 +228,7 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
 Motion is restrained and only plays on page load:
 
 - Elements rise into place: a fade combined with an 8px upward slide (`motion-safe:animate-rise`), lasting 0.6–0.7s with `ease-out`.
+- The mobile menu card drops in: a fade combined with a 4px downward slide (`motion-safe:animate-drop`), 150ms `ease-out`.
 - In a hero, elements are staggered with `[animation-delay:50ms]` up to `400ms`. Order: eyebrow → title → panel → lead → tags.
 - Hover feedback is fast and small: the button press (70ms), and link colour and underline (150ms).
 - Clicking the theme toggle fades every colour over 300ms (the `.theme-transition` class). It never fades on page load, which would flash light before dark.

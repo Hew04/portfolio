@@ -107,6 +107,12 @@
     from { opacity: 0; transform: translateY(8px); }
     to   { opacity: 1; transform: translateY(0); }
   }
+  /* The mobile menu card opening: motion-safe:animate-drop (a quick fade and 4px drop) */
+  --animate-drop: drop 150ms ease-out both;
+  @keyframes drop {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
 }
 
 /* ============================================================
