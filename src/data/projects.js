@@ -1,6 +1,6 @@
 // `slug` becomes the URL (/projects/<slug>/): lowercase letters, numbers and dashes only.
 // `category` must be one of projectCategories.
-// `featured: true` puts a project in the home page's "Featured projects" strip (up to 4 shown, in this order).
+// `featured: true` puts a project in the home page's "Featured projects" strip (first 3 shown, in this order).
 // /projects lists them newest first; projects from the same year keep the order below.
 // Each project gets a case-study page; any field left empty ("" or []) is simply not shown there.
 //
@@ -86,7 +86,7 @@ export const projects = [
       src: "/images/projects/portfolio/thumb.webp",
       alt: "This portfolio’s home page in the light theme: the greeting “Hi, I’m Hew Hao Hnam.”, a View projects button and my photo.",
     },
-    tags: ["Next.js", "React", "Tailwind CSS"],
+    tags: ["Next.js", "React", "Tailwind CSS", "Formspree"],
     role: "Designed and built the whole site: information architecture, design system, every page, and deployment.",
     problem:
       "The HCI course asked for a high-fidelity digital portfolio that shows good information organisation, user-interface design and design principles.",
@@ -94,10 +94,11 @@ export const projects = [
       "Planned the sitemap and grouped content into clear pages",
       "Adapted an editorial, letterpress visual style and recoloured it with Catppuccin",
       "Built a token-based design system: colours, type scale, cards, badges and buttons",
+      "Contact form with inline validation, sent through Formspree so visitors never need to open an email app",
       "Checked contrast, keyboard navigation and reduced motion in both themes",
       "Deployed automatically to GitHub Pages with GitHub Actions",
     ],
-    tools: ["Next.js", "React", "Tailwind CSS", "Git & GitHub", "GitHub Actions", "Claude Code"],
+    tools: ["Next.js", "React", "Tailwind CSS", "Git & GitHub", "GitHub Actions", "Formspree", "Claude Code"],
     gallery: [
       {
         src: "/images/projects/portfolio/1.webp",
@@ -341,7 +342,7 @@ export const projects = [
   },
   {
     slug: "syber-kona-burger",
-    featured: true,
+    featured: false,
     title: "Syber Kona Burger Sales System",
     category: "Academic",
     year: 2025,

@@ -89,6 +89,7 @@ export const skills = [
       "GNOME Boxes",
       "Vercel",
       "GitHub Pages",
+      "Formspree",
       "Cisco Packet Tracer",
     ],
   },
