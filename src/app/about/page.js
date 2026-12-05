@@ -147,7 +147,8 @@ export default function AboutPage() {
           }
           lead="Each quality comes with an example of it in practice."
         />
-        <ul className="grid gap-6 md:grid-cols-3">
+        {/* 2 × 2 from sm up, one column on phones; IconCard is h-full, so cards in a row match in height */}
+        <ul className="grid gap-6 sm:grid-cols-2">
           {qualities.map(({ icon, title, evidence }) => (
             <li key={title}>
               <IconCard icon={icon} title={title} label="In practice">
