@@ -14,6 +14,9 @@ import Placeholder from "@/components/ui/Placeholder";
  * stays inside, Esc closes it, focus returns to the card afterwards).
  * ← / → step through the images; clicking outside the image closes it.
  * Items without a title or meta show as image-only cards.
+ * `fit="cover"` (default) fills each box, keeping the top of the image (where a
+ * screenshot's heading is); `fit="contain"` shows images whole on the page colour,
+ * e.g. phone screens in portrait boxes. The lightbox always shows the whole image.
  *
  * This runs in the browser, so the server must resolve each `src` first:
  * asset(path) when publicFileExists(path), otherwise null (shows a placeholder).
@@ -22,9 +25,10 @@ import Placeholder from "@/components/ui/Placeholder";
  *   items: { src: string | null, alt: string, title?: string, meta?: string }[],
  *   label: string,   // names the list for screen readers, e.g. "Certificates"
  *   ratio?: string,  // Tailwind aspect class for thumbnails and the lightbox
+ *   fit?: "cover" | "contain",
  * }} props
  */
-export default function Gallery({ items, label, ratio = "aspect-[7/5]" }) {
+export default function Gallery({ items, label, ratio = "aspect-[7/5]", fit = "cover" }) {
   const dialog = useRef(null);
   const closeButton = useRef(null);
   const [index, setIndex] = useState(0);
@@ -53,14 +57,21 @@ export default function Gallery({ items, label, ratio = "aspect-[7/5]" }) {
             <li key={`${item.title ?? item.alt}-${i}`}>
               {/* Captioned cards fill the row's height; image-only cards stay as tall as the image */}
               <Card interactive flush className={clsx("flex flex-col overflow-hidden", captioned && "h-full")}>
-                <div className={clsx("relative bg-crust", ratio, captioned && "border-b border-ink")}>
+                <div
+                  className={clsx(
+                    "relative",
+                    ratio,
+                    fit === "contain" ? "bg-base" : "bg-crust",
+                    captioned && "border-b border-ink",
+                  )}
+                >
                   {item.src ? (
                     <Image
                       src={item.src}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-                      className="object-cover"
+                      className={fit === "contain" ? "object-contain p-3" : "object-cover object-top"}
                     />
                   ) : (
                     <Placeholder />

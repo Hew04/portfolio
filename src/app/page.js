@@ -16,7 +16,7 @@ import { publicFileExists } from "@/lib/public-file";
 const rise = "motion-safe:animate-rise";
 
 export default function Home() {
-  const featured = projects.filter((project) => project.featured).slice(0, 3);
+  const featured = projects.filter((project) => project.featured).slice(0, 4);
   const hasCv = publicFileExists(profile.cv); // the CV button appears once public/cv.pdf exists
 
   return (
@@ -93,7 +93,8 @@ export default function Home() {
               </>
             }
           />
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Up to 4: one column on phones, 2 × 2 from md up */}
+          <div className="grid gap-6 md:grid-cols-2">
             {featured.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

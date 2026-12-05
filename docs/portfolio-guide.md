@@ -373,7 +373,7 @@ Information architecture: this is more than the 5 pages the assignment requires,
 /about            About          – bio, interests, languages (with level meters), PERSONAL QUALITIES
 /education        Academic       – ACADEMIC HISTORY timeline (UTeM + previous schools), achievements, certificates
 /skills           Skills         – skills grouped by area (languages, web, databases, tools, soft skills)
-/projects         Projects       – WORK PRODUCED: filterable grid (Academic / Freelance / Personal)
+/projects         Projects       – WORK PRODUCED: filterable grid (Academic / Personal)
 /projects/[slug]  Project detail – case study: problem, role, process, tools, gallery, outcome, links
 /activities       Activities     – classes, events, clubs, volunteering, competitions (timeline)
 /contact          Contact        – PERSONAL & CONTACT DETAILS, form, CV download, social links
@@ -406,13 +406,21 @@ All personal information lives in `src/data/`. When you send me (or Claude Code)
 ```
 src/data/profile.js      name, title, photo, bio, email, phone, location, socials
 src/data/education.js    UTeM + previous institutions
-src/data/projects.js     academic, freelance and personal works (with slug, images, tags)
+src/data/projects.js     academic and personal works (with slug, course, team, images, tags)
 src/data/activities.js   classes, events, clubs, volunteering, competitions
 src/data/skills.js       technical + soft skills
 src/data/qualities.js    personal qualities with evidence
 public/images/…          photos, project screenshots, logos
 public/cv.pdf            your CV
 ```
+
+**Project screenshots.** Don't copy screenshots into `public/` by hand:
+
+1. Put the originals in `_raw-screenshots/<folder>/`. The folder is git-ignored.
+2. List them in `scripts/optimize-images.mjs`, in gallery order, with the thumbnail style: desktop, phone or terminal.
+3. Run `npm run images`. It writes `thumb.webp` (1600 × 1000) and `1.webp`, `2.webp` … to `public/images/projects/<slug>/`.
+
+To refresh the portfolio's own case-study screenshots, run `npm run screenshots`. It builds the site, captures it with Playwright at 1440 × 900, then runs the image step.
 
 ---
 

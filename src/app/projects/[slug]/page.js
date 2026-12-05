@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowRight, CirclePlay, ExternalLink } from "lucide-react";
 import Breadcrumb from "@/components/layout/Breadcrumb";
 import SocialIcon from "@/components/layout/SocialIcon";
 import Badge from "@/components/ui/Badge";
@@ -33,6 +33,29 @@ export async function generateMetadata({ params }) {
 
 const caption = "font-mono text-label font-bold text-subtext1 uppercase";
 
+/** One fact in the facts card; `wide` spans both columns */
+function Fact({ label, wide = false, children }) {
+  return (
+    <div className={wide ? "col-span-2" : undefined}>
+      <dt className={caption}>{label}</dt>
+      <dd className="mt-1">{children}</dd>
+    </div>
+  );
+}
+
+/** Badges in a wrapping row; each li is flex so it's exactly as tall as its badge (an even 8px gap across and down) */
+function BadgeList({ items, label, className }) {
+  return (
+    <ul aria-label={label} className={`flex flex-wrap gap-2 ${className ?? ""}`}>
+      {items.map((item) => (
+        <li key={item} className="flex">
+          <Badge>{item}</Badge>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /**
  * One row of the case study: on md+ the heading sits in a left column (like the
  * timeline dates) and dotted rules separate the rows, as in a printed ledger.
@@ -58,8 +81,25 @@ export default async function ProjectPage({ params }) {
   const project = await findProject(params);
   if (!project) notFound();
 
-  const { title, category, year, summary, thumbnail, tags, role, problem, process, tools, gallery, outcome, links } =
-    project;
+  const {
+    title,
+    category,
+    year,
+    course,
+    team,
+    status,
+    summary,
+    thumbnail,
+    tags,
+    role,
+    problem,
+    process,
+    tools,
+    gallery,
+    galleryFit = "cover",
+    outcome,
+    links = {},
+  } = project;
 
   const index = orderedProjects.indexOf(project);
   const previous = orderedProjects[index - 1];
@@ -81,47 +121,41 @@ export default async function ProjectPage({ params }) {
         <div className="grid items-start gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
           <div>
             <SectionHeading as="h1" id="project-title" eyebrow="Case study" title={title} lead={summary} />
-            {tags?.length > 0 && (
-              <ul aria-label="Tags" className="flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <li key={tag}>
-                    <Badge>{tag}</Badge>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {tags?.length > 0 && <BadgeList items={tags} label="Tags" />}
           </div>
 
           <Card as="aside" aria-label="Project facts">
             <dl className="grid grid-cols-2 gap-5">
-              <div>
-                <dt className={caption}>Type</dt>
-                <dd className="mt-1">{category}</dd>
-              </div>
-              <div>
-                <dt className={caption}>Year</dt>
-                <dd className="mt-1">{year}</dd>
-              </div>
+              <Fact label="Type">{category}</Fact>
+              <Fact label="Year">{year}</Fact>
+              {course && (
+                <Fact label="Course" wide>
+                  {course}
+                </Fact>
+              )}
+              {team && <Fact label="Team">{team}</Fact>}
+              {status && (
+                <Fact label="Status">
+                  <Badge variant="primary">{status}</Badge>
+                </Fact>
+              )}
               {tools?.length > 0 && (
-                <div className="col-span-2">
-                  <dt className={caption}>Tools</dt>
-                  <dd>
-                    <ul className="mt-2 flex flex-wrap gap-2">
-                      {tools.map((tool) => (
-                        <li key={tool}>
-                          <Badge>{tool}</Badge>
-                        </li>
-                      ))}
-                    </ul>
-                  </dd>
-                </div>
+                <Fact label="Tools" wide>
+                  <BadgeList items={tools} className="mt-2" />
+                </Fact>
               )}
             </dl>
-            {(links?.live || links?.github) && (
+            {(links.live || links.video || links.github) && (
               <div className="mt-6 flex flex-col gap-3">
                 {links.live && (
                   <Button href={links.live} className="w-full">
                     Visit live site <ExternalLink aria-hidden="true" size={16} />
+                  </Button>
+                )}
+                {links.video && (
+                  // The main action when there's no live site
+                  <Button href={links.video} variant={links.live ? "outline" : "primary"} className="w-full">
+                    <CirclePlay aria-hidden="true" size={16} /> Watch demo
                   </Button>
                 )}
                 {links.github && (
@@ -172,7 +206,13 @@ export default async function ProjectPage({ params }) {
         {galleryItems.length > 0 && (
           <Row id="gallery-title" title="Gallery">
             <p className="mb-5 text-subtext1">Select an image to see it larger.</p>
-            <Gallery items={galleryItems} label={`${title} images`} ratio="aspect-[16/10]" />
+            {/* Phone screens are tall: whole, in portrait boxes. Desktop screenshots fill 16:10 boxes. */}
+            <Gallery
+              items={galleryItems}
+              label={`${title} images`}
+              fit={galleryFit}
+              ratio={galleryFit === "contain" ? "aspect-[4/5]" : "aspect-[16/10]"}
+            />
           </Row>
         )}
         {outcome && (

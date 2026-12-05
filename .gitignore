@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# original screenshots: `npm run images` turns them into public/images/projects/
+_raw-screenshots/
