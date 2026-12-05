@@ -8,7 +8,8 @@
 //   course      "CODE 1234 · Course name" (card and case study)
 //   team        "Solo" or "Team of 4" (card and case study)
 //   status      e.g. "In progress", shown as a small badge (card and case study)
-//   galleryFit  "contain" shows gallery images whole instead of cropping them (use it for phone screenshots)
+//   galleryFit  "contain" shows gallery images whole instead of cropping them to fill each box
+//   galleryShape "portrait" makes the gallery boxes 4:5 instead of 16:10 (use it, with "contain", for phone screens)
 //   video       a YouTube URL (youtube.com/watch?v=… or youtu.be/…): adds a "Demo video" section to the
 //               case study, which plays only when clicked, and a "Watch demo" button that jumps to it
 //   links       { live, github }: the live site and the GitHub repo; leave "" to hide a link.
@@ -223,6 +224,7 @@ export const projects = [
     ],
     tools: ["Kotlin", "Android Studio", "Room", "Jetpack Navigation", "Coroutines & Flow", "JUnit", "Espresso"],
     galleryFit: "contain",
+    galleryShape: "portrait",
     gallery: [
       {
         src: "/images/projects/minimal-task-planner/1.webp",
@@ -278,6 +280,7 @@ export const projects = [
     ],
     tools: ["Kotlin", "Android Studio", "AlarmManager", "NotificationCompat", "JUnit", "Espresso"],
     galleryFit: "contain",
+    galleryShape: "portrait",
     gallery: [
       {
         src: "/images/projects/notekeeper/1.webp",
@@ -397,6 +400,70 @@ export const projects = [
     outcome:
       "Graded A. The evaluators praised its distinctive interface design and that it was built and run on Linux.",
     links: { live: "", github: "https://github.com/Hew04/Syber-Kona-Burger-Sales-System" },
+  },
+  {
+    slug: "invasion-of-cuphead-and-bmo",
+    featured: false,
+    title: "Invasion of Cuphead and BMO",
+    category: "Academic",
+    year: 2025,
+    course: "BITM 1113 · Multimedia System",
+    team: "Team of 3",
+    summary:
+      "An animation project: a short animated story in which a brave five-year-old stops two alien generals from destroying Earth.",
+    thumbnail: {
+      src: "/images/projects/invasion-of-cuphead-and-bmo/thumb.webp",
+      alt: "Cuphead and BMO stand in a burning, snowy town as alien ships fire overhead.",
+    },
+    tags: ["Animation", "Adobe Animate", "Premiere Pro"],
+    role: "Script writer: wrote the full script, drew the storyboard, recorded the narration and character voice lines, and prepared the sound effects.",
+    problem:
+      "The Multimedia System course asked us to combine text, graphics, audio, animation and video into one complete multimedia project.",
+    process: [
+      "Wrote the story and the full script: narration, dialogue and camera directions across 9 scenes",
+      "Drew a hand-drawn storyboard to plan every shot",
+      "The team animated the scenes in Adobe Animate, using fan-drawn versions of Shin-chan, Cuphead and BMO, with existing artwork for some backgrounds and spaceships",
+      "Recorded the narration and voice lines, and prepared the sound effects in Adobe Audition",
+      "Edited the final video in Premiere Pro, with on-screen subtitles for every line",
+      "A companion Wix website introduces the story and the characters",
+    ],
+    tools: ["Adobe Animate", "Photoshop", "Audition", "Premiere Pro", "Wix"],
+    galleryFit: "contain", // frames, a portrait storyboard and website pages: all shown whole
+    gallery: [
+      {
+        src: "/images/projects/invasion-of-cuphead-and-bmo/1.webp",
+        alt: "Cuphead and BMO stand in a burning, snowy town as alien ships fire overhead. Subtitle: General Hew: “Pathetic. They couldn’t dent our shields even if…”",
+        caption: "City invasion",
+      },
+      {
+        src: "/images/projects/invasion-of-cuphead-and-bmo/2.webp",
+        alt: "A green, cratered alien planet in starry space, with a zoomed-in panel of a spaceship flying over its surface. Subtitle: “distant thunder.”",
+        caption: "Alien planet",
+      },
+      {
+        src: "/images/projects/invasion-of-cuphead-and-bmo/3.webp",
+        alt: "Shin-chan, glowing with a golden aura, fires a huge blue energy beam across a ruined city. Subtitle: General Hew (panicking): “Impossible!”",
+        caption: "Kamehameha",
+      },
+      {
+        src: "/images/projects/invasion-of-cuphead-and-bmo/4.webp",
+        alt: "Hand-drawn storyboard on lined paper: nine numbered scenes sketched with stick figures, from space and the aliens’ command centre to the ruined city, the kamehameha and the ending.",
+        caption: "Storyboard",
+      },
+      {
+        src: "/images/projects/invasion-of-cuphead-and-bmo/5.webp",
+        alt: "The project website’s Story Script page: a Story banner over a snowy landscape, then the start of the short story about aliens who want to destroy Earth and the brave five-year-old who stands up to them.",
+        caption: "Website: story",
+      },
+      {
+        src: "/images/projects/invasion-of-cuphead-and-bmo/6.webp",
+        alt: "The project website’s Character page: cards for Cuphead (Alien 1: evil, arrogant, doesn’t like the Earth) and BMO (Alien 2: evil, doesn’t like the Earth, likes to look down on people), each beside its picture.",
+        caption: "Website: characters",
+      },
+    ],
+    video: "https://www.youtube.com/watch?v=0pJBLcWeMWg",
+    outcome: "Well received.",
+    links: { live: "https://kkoklianglaw.wixsite.com/animate", github: "" },
   },
   {
     slug: "sway-dotfiles",

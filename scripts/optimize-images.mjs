@@ -49,6 +49,19 @@ const projects = [
     ],
   },
   {
+    slug: "invasion-of-cuphead-and-bmo",
+    from: "animation",
+    thumb: { type: "desktop" }, // a 16:9 frame: cropping it to 16:10 trims the sides; the characters stay in the middle
+    images: [
+      { file: "02-city-invasion.png", trim: [2, 2, 1, 2] },
+      { file: "01-alien-planet.png", trim: [2, 2, 1, 2] },
+      { file: "03-kamehameha.png", trim: [2, 2, 1, 2] },
+      { file: "storyboard.png", trim: [16, 12, 16, 14] }, // photo of the paper: cut the black margin
+      { file: "05-story-page.png" }, // project website, Story Script page
+      { file: "06-character-page.png" }, // project website, Character page (the character cards, no team photos)
+    ],
+  },
+  {
     slug: "sewabayarzz",
     from: "sewabayarzz",
     thumb: { type: "desktop" },

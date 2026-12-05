@@ -200,7 +200,8 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
     - terminal screenshots sit whole on their own (Mocha) background.
   - The dark backdrop is part of the image, so it stays dark in both themes, like a photo.
   - In a case-study gallery, screenshots fill 16:10 boxes, cropped from the top (`object-top`), so the heading of each screen stays visible.
-  - Phone apps use `galleryFit: "contain"`: each screen is shown whole in a 4:5 box on `bg-base`, with transparent rounded corners. The lightbox always shows the whole image.
+  - `galleryFit: "contain"` shows each image whole on `bg-base` instead of cropping it, e.g. for a mix of animation frames, a portrait storyboard and web pages.
+  - Phone apps also use `galleryShape: "portrait"`: 4:5 boxes, so each tall screen is shown whole at a useful size, with transparent rounded corners. The lightbox always shows the whole image.
 - **Video** (`<VideoEmbed>`, the case study's "Demo video" section).
   - Before it plays, a 16:9 poster in the image frame (`rounded-xs border border-ink shadow-press`) shows the project's own thumbnail, with a centred play key: a `primary` printer's key that sinks when the poster is hovered or pressed. The whole poster is one button ("Play the … demo video").
   - Nothing is requested from YouTube until that click. Then the poster becomes a `youtube-nocookie.com` player with captions on, and focus moves into it.
