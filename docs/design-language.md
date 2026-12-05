@@ -197,7 +197,7 @@ read-aloud calls its buttons *"printer's keys, sink on press"*:
   - The dark backdrop is part of the image, so it stays dark in both themes, like a photo.
   - In a case-study gallery, screenshots fill 16:10 boxes, cropped from the top (`object-top`), so the heading of each screen stays visible.
   - Phone apps use `galleryFit: "contain"`: each screen is shown whole in a 4:5 box on `bg-base`, with transparent rounded corners. The lightbox always shows the whole image.
-- **Project cards.** The eyebrow shows year · type, plus the status badge when there is one. Course · team sits under the title in lighter mono (not bold, like the breadcrumb). On the home page, the featured strip shows up to 4 cards, 2 × 2 from `md` up.
+- **Project cards.** The eyebrow shows year · type, plus the status badge when there is one. Course · team sits under the title in lighter mono (not bold, like the breadcrumb). On the home page, the featured strip shows the first 3 featured projects, in one row from `lg` up.
 
 ## 7. Motion
 
