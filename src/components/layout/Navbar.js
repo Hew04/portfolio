@@ -23,18 +23,42 @@ export default function Navbar() {
   const [openOn, setOpenOn] = useState(null);
   const open = openOn === pathname;
   const menuButton = useRef(null);
+  const menu = useRef(null);
 
-  // Esc closes the menu and returns focus to the button
+  // While the menu is open, it closes when:
+  // - Esc is pressed (focus goes back to the button);
+  // - the visitor clicks or taps anywhere outside the card and the button;
+  // - focus moves outside them, e.g. tabbing past the last link (focus carries on to the page);
+  // - the window gets wide enough (lg) for the full nav.
+  // (The button toggles it, and choosing a link closes it: see onClick below.)
   useEffect(() => {
     if (!open) return;
+    const close = () => setOpenOn(null);
+    const inside = (target) => menu.current?.contains(target) || menuButton.current?.contains(target);
+
     const onKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setOpenOn(null);
-        menuButton.current?.focus();
-      }
+      if (event.key !== "Escape") return;
+      close();
+      menuButton.current?.focus();
     };
+    const onOutside = (event) => {
+      if (!inside(event.target)) close();
+    };
+    const wide = window.matchMedia("(width >= 64rem)"); // Tailwind's lg
+    const onResize = (event) => {
+      if (event.matches) close();
+    };
+
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onOutside);
+    document.addEventListener("focusin", onOutside);
+    wide.addEventListener("change", onResize);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onOutside);
+      document.removeEventListener("focusin", onOutside);
+      wide.removeEventListener("change", onResize);
+    };
   }, [open]);
 
   return (
@@ -102,9 +126,19 @@ export default function Navbar() {
         </div>
       </div>
 
+      {/* The mobile menu: a letterpress card floating just below the header, over the page,
+          so opening it never moves the content. The sticky header is its containing block.
+          On a short screen it scrolls inside itself: its max height is the viewport minus the
+          header (4rem + 1px), the 0.5rem gap above it and 1rem of space below. p-2 leaves
+          room for the focus ring, which overflow-y-auto would otherwise clip. */}
       {open && (
-        <nav id="mobile-menu" aria-label="Primary" className="border-t border-ink lg:hidden">
-          <ul className="mx-auto max-w-page px-4 pb-2 sm:px-7">
+        <nav
+          ref={menu}
+          id="mobile-menu"
+          aria-label="Primary"
+          className="absolute inset-x-0 top-full z-10 mx-4 mt-2 max-h-[calc(100dvh-5.5rem)] overflow-y-auto overscroll-contain rounded-xs border border-ink bg-mantle p-2 shadow-press motion-safe:animate-drop sm:mx-7 lg:hidden"
+        >
+          <ul>
             {navigation.map(({ href, label }) => {
               const current = currentState(pathname, href);
               return (
