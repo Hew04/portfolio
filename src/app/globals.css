@@ -4,7 +4,7 @@
 /* ============================================================
    Colour tokens — Catppuccin Latte (light) / Mocha (dark), blue primary.
    `.light` / `.dark` also work on any element, so a subtree can be
-   forced into one theme (used by /styleguide). Components never use
+   forced into one theme (next-themes puts one on <html>). Components never use
    `dark:` variants: the tokens below switch, the class names don't.
    See docs/design-language.md for contrast ratios.
    ============================================================ */

@@ -18,7 +18,7 @@ read-aloud.com describes its own style as *"Editorial print, read aloud. Cream p
 | Faint paper grain (SVG noise) | Left out. A faint blue radial wash at the top right gives the same warmth |
 | Light theme only | Light **and** dark, switched by `next-themes` |
 
-Everything below is implemented as tokens in `src/app/globals.css` and as components in `src/components/ui/`. You can see it all on `/styleguide`.
+Everything below is implemented as tokens in `src/app/globals.css` and as components in `src/components/ui/`.
 
 ---
 
@@ -99,7 +99,7 @@ The ink is lighter in dark mode, so the borders and shadows look pressed into th
 **Rules**
 
 - Use only token classes such as `bg-base`, `text-link` and `border-ink`. Never use raw hex values in components.
-- Don't use `dark:` variants. The tokens switch theme by themselves. A `.light` or `.dark` class on any element forces its subtree into that theme, which is how `/styleguide` shows both at once.
+- Don't use `dark:` variants. The tokens switch theme by themselves. A `.light` or `.dark` class on any element forces its subtree into that theme (next-themes puts one on `<html>`).
 - **Small blue text uses `text-link`, not `text-primary`.**
 - **Muted text uses `text-subtext1`, not `text-subtext0`.**
 - `green`, `accent` (sapphire), `yellow` and `peach` are for fills, icons and charts. Don't use them as Latte text: they fail AA there.

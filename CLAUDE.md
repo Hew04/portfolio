@@ -16,7 +16,7 @@
 - Only use the semantic tokens in `globals.css` (bg-base, text-text, bg-primary …) — never raw hex in components
   - No `dark:` variants in components: the tokens switch with the theme
   - Small blue text (links, ghost buttons) is `text-link`, not `text-primary`; muted text is `text-subtext1`, not `text-subtext0` (AA contrast in Latte)
-- Build pages from the primitives in `src/components/ui/` (Button, Card, Section, SectionHeading, Badge, Frame, Icon, IconCard, LevelMeter, Disclosure); `/styleguide` shows them in both themes
+- Build pages from the primitives in `src/components/ui/` (Button, Card, Section, SectionHeading, Badge, Frame, Icon, IconCard, LevelMeter, Disclosure); `docs/design-language.md` documents each one
   - Images: `<Frame src="/images/…" alt="…">` (`fit="contain"` for logos/documents, `white` for a logo drawn on white, `alt=""` when decorative). It adds asset() itself and shows a placeholder until the file exists. Icon names from data: `<Icon name="Palette">`. Both server-only
   - Levels (e.g. languages): `<LevelMeter value max label valueText delay>`, a segmented role="meter" gauge with no percentages (client component)
   - Show / hide: `<Disclosure summary={…}>` is a native `<details>` with the mono blue + / − (server component, closed unless `open`). It has no rules of its own: add `border-y border-dotted border-surface1`, or `divide-y …` on a stack

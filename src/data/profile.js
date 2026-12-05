@@ -26,6 +26,7 @@ export const profile = {
   // While it's "", the form opens the visitor's email app with the message filled in instead.
   formspreeId: "xaejwrrd",
   cv: "/cv.pdf",
+  cvFileName: "Hew_Hao_Hnam_CV.pdf", // the name the "Download CV" buttons save it as
   // The About page's side card shows these as badges, in this order
   interests: [
     "Programming",
