@@ -20,6 +20,7 @@
   - Images: `<Frame src="/images/…" alt="…">` (`fit="contain"` for logos/documents, `alt=""` when decorative). It adds asset() itself and shows a placeholder until the file exists. Icon names from data: `<Icon name="Palette">`. Both server-only
   - Levels (e.g. languages): `<LevelMeter value max label valueText delay>`, a segmented role="meter" gauge with no percentages (client component)
   - Image grid + lightbox: `<Gallery items label ratio fit>` (`fit="contain"` shows images whole, e.g. phone screens); a single thumbnail that opens larger: `<ImageZoom src alt title meta>`. Both are client components built on `Lightbox` (native `<dialog>`), so the page must pass each `src` already resolved: `publicFileExists(p) ? asset(p) : null`
+  - YouTube video: `<VideoEmbed id title poster url>` (client; nothing loads from YouTube until it's clicked). Get `id` with `youtubeId(url)` from `@/lib/youtube`, and resolve `poster` like a Gallery `src`
   - Project screenshots: originals go in `_raw-screenshots/` (git-ignored) and are listed in `scripts/optimize-images.mjs`; `npm run images` writes the WebP files to `public/images/projects/<slug>/`. Never hand-copy them into `public/`
   - Dates from data are `"YYYY-MM"`; show them with `formatMonth()` and `<time dateTime={dateTimeAttr(…)}>` from `@/lib/dates`
   - Don't override a primitive's built-in spacing with clashing classes (`className="p-0"` vs `p-6`): CSS order decides, not class order. Add a prop instead (e.g. `<Card flush>`)

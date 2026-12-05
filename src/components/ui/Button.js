@@ -23,18 +23,19 @@ const sizes = {
 };
 
 const isExternal = (href) => /^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith("//");
+const isInPage = (href) => href.startsWith("#");
 const isFile = (href) => /\.[a-z0-9]+$/i.test(href.split(/[?#]/)[0]);
 
 /**
  * A button, or a link styled as one when `href` is given.
  * - Page routes ("/projects") render next/link, which adds the base path itself.
  * - Files in public/ ("/cv.pdf") render <a> with asset(), so don't call asset() yourself.
- * - External, mailto: and tel: links render a plain <a>.
+ * - External, mailto:, tel: and in-page ("#demo-video") links render a plain <a>.
  *
  * @param {{ variant?: "primary" | "outline" | "ghost", size?: "sm" | "md" | "icon", href?: string }} props
  */
 export default function Button({ variant = "primary", size = "md", href, className, children, ...props }) {
-  const classes = clsx(base, variants[variant], sizes[size], className);
+  const classes = buttonClasses({ variant, size, className });
 
   if (href === undefined) {
     return (
@@ -43,7 +44,7 @@ export default function Button({ variant = "primary", size = "md", href, classNa
       </button>
     );
   }
-  if (isExternal(href)) {
+  if (isExternal(href) || isInPage(href)) {
     return (
       <a href={href} className={classes} {...props}>
         {children}
@@ -62,4 +63,14 @@ export default function Button({ variant = "primary", size = "md", href, classNa
       {children}
     </Link>
   );
+}
+
+/**
+ * A Button's classes, for something that must look like a button without being one,
+ * e.g. an action that can never be taken, shown as plain text in the disabled style.
+ *
+ * @param {{ variant?: "primary" | "outline" | "ghost", size?: "sm" | "md" | "icon", className?: string }} options
+ */
+export function buttonClasses({ variant = "primary", size = "md", className } = {}) {
+  return clsx(base, variants[variant], sizes[size], className);
 }
